@@ -1,0 +1,31 @@
+Lacuna: set up or update, for the AI the student is talking to.
+
+The student pasted one line asking you to set up or update Lacuna in the folder this chat is attached to.
+Work only in that folder. Never delete or overwrite the student's notes, sessions, misses, scores, settings
+or anything else they made. Tell the student in plain words what you did.
+
+Latest release ZIP: https://github.com/lacuna-socratic/lacuna/releases/latest/download/lacuna.zip
+
+Decide which case this folder is, then follow only that case.
+
+1. Lacuna is here and System/update.py exists (version 0.3.1 or later):
+   Run: python3 System/update.py
+   (On Windows, if python3 doesn't work, use py -3 or python.)
+   It downloads the latest release and replaces only Lacuna's own files. Show the student what it printed.
+
+2. Lacuna is here (System/lacuna.py exists) but System/update.py does not (a vault from before 0.3.1):
+   Download the ZIP above into a new temporary folder outside this one and unzip it there.
+   Run its updater on this folder: python3 "<temporary folder>/lacuna/System/update.py" --vault "<this folder>"
+   Show the student what it printed, then delete the temporary folder.
+
+3. This folder has System/config.json but no System/lacuna.py (it uses the Claude Code plugin):
+   Lacuna updates through Claude Code. Ask the student to run these in Claude Code, then start a new session:
+     claude plugin marketplace update lacuna-socratic
+     claude plugin update lacuna@lacuna-socratic
+
+4. Lacuna isn't here yet:
+   Download the ZIP above, unzip it here, and move everything from the lacuna folder inside it into this
+   folder, hidden files too. Don't delete or overwrite anything already here.
+   Then read AGENTS.md and set the student up, one question at a time.
+
+Lacuna is a study aid for exams, not medical advice. Never put anything about a real patient in the vault.

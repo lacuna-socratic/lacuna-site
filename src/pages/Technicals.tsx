@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { Footer, Label, Navbar, PageHeader, Section, Serif, fadeIn, fadeUp, stagger } from "@/components/site";
-import { LINKS } from "@/lib/utils";
+import { CopyLine, Footer, Label, Navbar, PageHeader, Section, Serif, fadeIn, fadeUp, stagger } from "@/components/site";
+import { LINKS, PLUGIN } from "@/lib/utils";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
@@ -260,6 +260,52 @@ export default function Technicals() {
                 <A href={LINKS.licenseContent}>CC BY 4.0</A>. The full method is in <A href={LINKS.method}>METHOD.md</A>.
               </motion.p>
             </div>
+          </div>
+        </Section>
+
+        <Section id="plugin" glow="left">
+          <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
+            <div>
+              <motion.div {...fadeIn(0)}><Label>Claude Code plugin</Label></motion.div>
+              <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">
+                Lacuna as <Serif>a plugin.</Serif>
+              </motion.h2>
+              <motion.p {...fadeUp(0.08)} className="mt-6 text-sm text-muted-foreground">
+                For people who use Claude Code in a terminal. The same Lacuna, installed once in Claude Code instead of
+                copied into each vault: your folder holds only your own notes, misses, Weak Spots, Dashboard and settings.
+                You also get <C>/quiz</C>, <C>/log-misses</C>, <C>/import</C> and <C>/lacuna status</C>. Not a terminal
+                user? The <A href="/install">install guide</A> gets you the same thing.
+              </motion.p>
+            </div>
+            <motion.div {...fadeUp(0.08)}>
+              <ol className="grid gap-8">
+                {[
+                  { t: "Add Lacuna's marketplace.", b: <>In Claude Code (run <C>claude</C> in a terminal). Typed into Claude's desktop chat, it opens the plugins page instead.</>, cmd: PLUGIN.add },
+                  { t: "Install the plugin.", b: <>Pick the default scope when it asks.</>, cmd: PLUGIN.install },
+                  { t: "Set up a vault.", b: <>Start Claude Code in the folder you want as your vault, then:</>, cmd: PLUGIN.setup },
+                ].map((s, i) => (
+                  <li key={i} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-border/30 pt-6">
+                    <span className="font-serif text-3xl italic text-muted-foreground">{i + 1}</span>
+                    <div>
+                      <p className="text-base leading-relaxed text-hero-subtitle">
+                        <span className="font-semibold text-foreground">{s.t} </span>{s.b}
+                      </p>
+                      <CopyLine text={s.cmd} prompt="" className="mt-4" />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div id="migrate" className="liquid-glass mt-10 rounded-2xl p-6 md:p-8">
+                <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">Already have a vault from the ZIP?</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Install the plugin, start Claude Code in your vault and type <C>{PLUGIN.migrate}</C>. It lists which of
+                  Lacuna's copied files it would remove and asks first. Your notes, sessions, misses, scores, settings,
+                  Weak Spots and anything you changed stay where they are. Updates then come through Claude Code:
+                  <C> claude plugin update lacuna@lacuna-socratic</C>.
+                </p>
+                <CopyLine text={PLUGIN.migrate} prompt="" className="mt-4" />
+              </div>
+            </motion.div>
           </div>
         </Section>
 
