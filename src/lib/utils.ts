@@ -41,10 +41,14 @@ export const SETUP_SENTENCE = `Set up Lacuna in this folder. Download ${ZIP}, un
 /* For a vault from before v0.3.1, which has no updater yet. Runs the new release's own updater on this folder. */
 export const UPDATE_SENTENCE = `Update Lacuna in this folder. Download ${ZIP} into a new temporary folder outside this one, unzip it there, and run its updater on this folder: python3 "<temporary folder>/lacuna/System/update.py" --vault "<this folder>". It only replaces Lacuna's own files and never touches my notes, misses or settings. Show me what it printed, then delete the temporary folder.`;
 
-/* The Claude Code plugin: the repo is its own marketplace (.claude-plugin/). */
+/** The one line for any student, new or updating: the AI reads plain steps at /start.txt (public/start.txt)
+ *  and works out which case the folder is. The Install page is built by JavaScript, so an AI can't read it. */
+export const ONE_LINE = "Read https://lacunamethod.net/start.txt and follow it to set up or update Lacuna in this folder.";
+
+/* The Claude Code plugin: the repo is its own marketplace (.claude-plugin/). Commands run in Claude Code, not the chat app. */
 export const PLUGIN = {
   add: "/plugin marketplace add lacuna-socratic/lacuna",
-  install: "/plugin install lacuna",
+  install: "/plugin install lacuna@lacuna-socratic",
   setup: "/lacuna setup",
   migrate: "/lacuna migrate",
 };
