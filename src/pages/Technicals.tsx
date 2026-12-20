@@ -29,7 +29,7 @@ const TREE: [string, ReactNode][] = [
   [".claude/skills/", "The ten skills. Hidden in Obsidian."],
   ["AGENTS.md", "The rules any AI follows in this folder, including how to run first-time setup."],
   [".obsidian/", "Lacuna's Obsidian settings, so the folder opens ready to use. Hidden in Obsidian."],
-  [".lacuna/", "For developers: this website, tests, sample data and the content check. Hidden in Obsidian."],
+  [".lacuna/", "For developers: tests, sample data and the content check. Hidden in Obsidian. The website has its own repo."],
 ];
 
 const ENGINE: [string, ReactNode][] = [
