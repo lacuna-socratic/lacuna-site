@@ -19,9 +19,10 @@ Decide which case this folder is, then follow only that case.
    Show the student what it printed, then delete the temporary folder.
 
 3. This folder has System/config.json but no System/lacuna.py (it uses the Lacuna plugin):
-   Lacuna updates with the plugin. Run `claude plugin list` to find Lacuna's marketplace, then
-   `claude plugin update lacuna@<marketplace>`, and ask the student to start a new session. If you can't run
-   commands, ask them to open Customize, then Plugins, in Claude and update Lacuna there.
+   Lacuna updates with the plugin, not in this folder. In the Claude app, ask the student to open Customize, then
+   Plugins, then Add, then Manage marketplaces, choose Check for updates for Lacuna, and start a new session.
+   If they installed it from a terminal, run `claude plugin list` to find Lacuna's marketplace, then
+   `claude plugin marketplace update <marketplace>` and `claude plugin update lacuna@<marketplace>`.
 
 4. Lacuna isn't here yet:
    Download the ZIP above, unzip it here, and move everything from the lacuna folder inside it into this

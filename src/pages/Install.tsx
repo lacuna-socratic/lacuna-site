@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { CopyBox, CopyLine, Footer, Label, Navbar, PageHeader, Section, Serif, fadeIn, fadeUp, stagger } from "@/components/site";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { LINKS, ONE_LINE, SETUP_SENTENCE, UPDATE_SENTENCE } from "@/lib/utils";
+import { LINKS, MARKETPLACE, ONE_LINE, UPDATE_SENTENCE } from "@/lib/utils";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
@@ -10,95 +10,77 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => (
   </a>
 );
 const C = ({ children }: { children: ReactNode }) => <code>{children}</code>;
+/* A button, menu or phrase exactly as the student sees or says it. */
+const B = ({ children }: { children: ReactNode }) => <span className="font-medium text-foreground">{children}</span>;
 
-const NEEDS = [
-  { name: "An AI", text: <>One that can open a folder: Claude's desktop app (recommended), the ChatGPT desktop app, or Gemini for Mac.</> },
-  { name: "Obsidian", text: <>A free app to read your notes and Dashboard. Setup tells you when and how to <A href={LINKS.obsidian}>get it</A>.</> },
-  { name: "Python 3.9+", text: <>Runs the Dashboard. Your AI checks for it and tells you what to click if it's missing.</> },
-];
+type Step = { title: string; body: ReactNode; copy?: string; note?: ReactNode };
 
-type Step = { title?: string; body: ReactNode; cmd?: string; paste?: boolean; note?: ReactNode };
-
-
-const SETUP: Step[] = [
+/* The labels are the Claude app's own (Customize > Plugins > Add > Add marketplace). Recheck them when the app changes. */
+const CLAUDE: Step[] = [
+  {
+    title: "Add Lacuna to Claude.",
+    body: <>In Claude's desktop app, open <B>Customize</B>, then <B>Plugins</B>. Choose <B>Add</B>, then <B>Add marketplace</B>, and paste this:</>,
+    copy: MARKETPLACE,
+  },
+  {
+    title: "Press Install on Lacuna.",
+    body: <>Pick the one called just <B>Lacuna</B>. "Lacuna Research" is an unrelated plugin by someone else.</>,
+  },
   {
     title: "Make a folder for your vault.",
-    body: <>Put it in Documents, or in iCloud Drive or OneDrive so it's backed up. Not in Downloads or on the Desktop. Name it anything, like <C>Step 2 Vault</C>.</>,
-    note: <>Mac: in Finder, open Documents, then File → New Folder. Windows: in File Explorer, open Documents, then New → Folder.</>,
+    body: <>Put it in Documents and name it anything, like <C>Study Vault</C>. Everything you add stays in this folder.</>,
+    note: <>Mac: in Finder, File → New Folder. Windows: in File Explorer, New → Folder. Avoid Downloads and the Desktop.</>,
   },
   {
-    title: "Open that folder in your AI.",
-    body: <>In Claude's desktop app, go to the Code tab and choose the folder. Other apps: see <A href="#connect">Connect your AI</A>.</>,
+    title: "Open that folder in the Code tab.",
+    body: <>In Claude, go to <B>Code</B>, choose your folder and start a new session.</>,
   },
   {
-    title: "Paste this into the chat:",
-    body: null,
-    paste: true,
-    note: <>Rather download it yourself? <A href={LINKS.zip}>Download the ZIP</A>, unzip it, and drag the <C>lacuna</C> folder into your vault folder. Then just say <span className="text-foreground">"set me up"</span>: your AI moves everything into place.</>,
-  },
-  {
-    title: "Answer its questions.",
-    body: <>It checks the folder is somewhere safe, checks Python, asks about your exam, its date and the sources you own, then builds your Dashboard.</>,
-  },
-  {
-    title: "Open the folder in Obsidian when it asks.",
-    body: <>Choose Open folder as vault and pick the same folder. Lacuna's Obsidian settings are already inside it.</>,
+    title: "Say \"set up Lacuna here\".",
+    body: <>Claude asks about your exam, one question at a time, and builds your Dashboard. It also checks for the two free apps Lacuna uses, Python and Obsidian, and tells you what to click if one is missing.</>,
   },
 ];
 
-const AIS: { name: string; tag?: string; lede: string; steps: ReactNode[] }[] = [
-  {
-    name: "Claude",
-    tag: "Recommended",
-    lede: "Claude desktop app, Mac or Windows. Needs a paid Claude plan.",
-    steps: [
-      <>Open the Code tab and choose your vault folder. Lacuna's instructions and skills load by themselves.</>,
-      <>Paste the sentence above, or say "set me up" if Lacuna is already in the folder.</>,
-      <>Every day, open the Code tab, pick the same folder from the recent list, and say "teach me".</>,
-      <>Prefer the Cowork tab? Start a new project from your vault folder and do everything inside that project. The app has to stay open while Claude works.</>,
-    ],
-  },
+const OTHERS: { name: string; lede: string; steps: ReactNode[] }[] = [
   {
     name: "ChatGPT",
-    lede: "ChatGPT desktop app. Folders can't be connected on the website or the phone app.",
+    lede: "The desktop app. The website and phone app can't open a folder.",
     steps: [
-      <>Download Lacuna yourself with the <A href={LINKS.zip}>ZIP</A>, into your vault folder.</>,
       <>Create a project, open its menu, choose Edit project, then Add folder, and pick your vault folder.</>,
-      <>Start a chat in the project and say "set me up". It will ask you to paste Lacuna's instructions into the project.</>,
-      <>Every day, start a new chat inside that project.</>,
+      <>Start a chat in that project and send the line above. If it can't download, get the <A href={LINKS.zip}>ZIP</A> yourself, unzip it into your folder and say "set me up".</>,
+      <>Study in that project every time.</>,
     ],
   },
   {
     name: "Gemini",
-    lede: "Only the Gemini app for Mac can connect a folder, and it currently needs Google's top paid plan.",
+    lede: "The Mac app, which currently needs Google's top paid plan to open a folder.",
     steps: [
-      <>Download Lacuna yourself with the <A href={LINKS.zip}>ZIP</A>, into your vault folder.</>,
-      <>Add the folder under Connected folders, then say "set me up" in a chat that has it attached.</>,
-      <>Gemini on the web or Windows can't reach your folder. Paste <C>Tutor/Skills/tutor.md</C> and upload <C>System/brief.md</C> each session, then paste the result lines it gives you into a file in <C>Sessions/</C>.</>,
+      <>Add your vault folder under Connected folders.</>,
+      <>Send the line above in a chat with that folder attached. If it can't download, get the <A href={LINKS.zip}>ZIP</A> yourself, unzip it into your folder and say "set me up".</>,
+      <>Study with that folder attached every time.</>,
     ],
   },
 ];
 
 const DAILY = [
-  { when: "Every day", what: <>Open your Lacuna chat (the one attached to your vault folder) and say "teach me". The Dashboard in Obsidian shows what's next.</> },
+  { when: "Every day", what: <>Open your vault folder in your AI (in Claude, the Code tab) and say "teach me". The Dashboard in Obsidian shows what's next.</> },
   { when: "New notes", what: <>Attach them in that chat, or drop them in <C>Inbox/</C> and say "sync".</> },
   { when: "After a practice exam", what: <>Take it timed, alone, nothing looked up. Attach the results with one line on how you took it, then say "sync".</> },
   { when: "Once a week", what: <>Say "weekly review".</> },
   { when: "When you guess", what: <>Say so. A guess earns no credit, and that keeps the Dashboard honest.</> },
-  { when: "New version out", what: <>Say "update Lacuna" (with the plugin, <C>/lacuna update</C>). Your notes, misses, scores and settings stay exactly as they are. See <A href="#update">Update Lacuna</A>.</> },
-  { when: "Try the demo", what: <>Once Lacuna is in your folder, say "show me a demo". Your AI makes a separate Lacuna Demo vault next to yours, filled with made-up practice data, so your real vault stays clean.</> },
+  { when: "Try the demo", what: <>Say "show me a demo". Your AI makes a separate Lacuna Demo folder filled with made-up practice data, so your real vault stays clean.</> },
 ];
 
 const HELP = [
-  { q: "My AI says Python isn't installed", a: <>It will tell you what to click. On a Mac that's usually a box asking to install "command line developer tools": click Install and wait. On Windows, install Python from <A href={LINKS.python}>python.org</A> and tick Add python.exe to PATH, then reopen your AI app.</> },
-  { q: "Lacuna ended up in a folder inside my folder", a: <>Say "set me up" anyway. Setup notices and moves everything up into your vault folder.</> },
-  { q: "My AI can't see the folder", a: <>Folders only connect in the desktop apps, not on the website or phone. Check the folder is attached to the chat or project you're in, then say "set me up" again.</> },
-  { q: "Can I move or rename my vault later?", a: <>Yes. Nothing in Lacuna stores where the folder lives. Close Obsidian and your AI, move the folder, then open it from the new place in both.</> },
-  { q: "Want to change your exam date or settings later?", a: <>Tell your AI, in your Lacuna chat: "change my exam date to …".</> },
-  { q: "Not sure which version you have?", a: <>Say "update Lacuna" anyway (or paste the sentence under <A href="#update">Update Lacuna</A>). It works out your version itself and says "up to date" if there's nothing new.</> },
-  { q: "Plugin or pasted line: which should I use?", a: <>With Claude, the plugin: it installs in one click, updates itself and keeps your folder to just your own files. With any other AI, the pasted line. Both give you the same Lacuna.</> },
-  { q: "I installed the plugin but my vault still has Lacuna's files", a: <>Open the vault in Claude's Code tab and say "move my vault to the plugin". Until you do, your vault keeps working as it is.</> },
-  { q: "Using Claude Code in a terminal?", a: <>The commands are on the <A href="/technicals#plugin">Technicals page</A>.</> },
+  { q: "I don't see Lacuna after adding it", a: <>Check that you pasted <C>{MARKETPLACE}</C> exactly, then look for Lacuna under Customize → Plugins and press Install. Adding the marketplace only lists it.</> },
+  { q: "Claude doesn't know what Lacuna is", a: <>Start a new session. One that was open before you installed Lacuna may not have it.</> },
+  { q: "My AI says Python isn't installed", a: <>It will tell you what to click. On a Mac that's usually a box asking to install "command line developer tools": click Install and wait. On Windows, install Python from <A href={LINKS.python}>python.org</A>, tick Add python.exe to PATH, then reopen your AI app.</> },
+  { q: "My AI can't see the folder", a: <>Folders only open in the desktop apps, not on the website or phone. In Claude, use the Code tab and check the folder's name is showing.</> },
+  { q: "What has the plugin been tested on?", a: <>The Claude desktop app's Code tab, on a Mac with a Pro plan. The Code tab needs a paid Claude plan. We haven't tested the plugin on Windows or in the Cowork tab yet, so if it gives you trouble there, use the <A href="#other">one line</A> instead.</> },
+  { q: "Is it safe to install?", a: <>The plugin runs small Python scripts on your computer, so only install it from <C>{MARKETPLACE}</C>. The code is public, and the <A href="technicals.html#plugin">Technicals page</A> lists what runs and when.</> },
+  { q: "Can I move or rename my vault later?", a: <>Yes. Nothing in Lacuna stores where the folder is. Close Obsidian and your AI, move the folder, then open it from the new place in both.</> },
+  { q: "How do I change my exam date or settings?", a: <>Tell your AI, in your vault: "change my exam date to …".</> },
+  { q: "Using Claude Code in a terminal?", a: <>The commands are on the <A href="technicals.html#plugin">Technicals page</A>.</> },
   { q: "Still stuck?", a: <><A href={LINKS.issues}>Open a setup-help issue.</A> Never paste your notes or anything about a patient.</> },
 ];
 
@@ -106,15 +88,12 @@ function Steps({ steps }: { steps: Step[] }) {
   return (
     <ol className="grid gap-8">
       {steps.map((s, i) => (
-        <li key={i} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-border/30 pt-6">
+        <li key={i} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-t border-border/30 pt-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
           <span className="font-serif text-3xl italic text-muted-foreground">{i + 1}</span>
           <div>
-            <p className="text-base leading-relaxed text-hero-subtitle">
-              {s.title && <span className="font-semibold text-foreground">{s.title} </span>}
-              {s.body}
-            </p>
-            {s.cmd && <CopyLine text={s.cmd} prompt="" className="mt-4" />}
-            {s.paste && <CopyBox text={SETUP_SENTENCE} label="Copy" className="mt-4" />}
+            <h3 className="text-lg font-semibold">{s.title}</h3>
+            <p className="mt-1 text-base leading-relaxed text-hero-subtitle">{s.body}</p>
+            {s.copy && <CopyLine text={s.copy} prompt="" className="mt-4 max-sm:-ml-[3.25rem]" />}
             {s.note && <p className="mt-3 text-sm text-muted-foreground">{s.note}</p>}
           </div>
         </li>
@@ -123,123 +102,99 @@ function Steps({ steps }: { steps: Step[] }) {
   );
 }
 
-function AlwaysHere() {
+/* A section with its heading on the left and content on the right (stacked on a phone). */
+function Split({ id, label, title, lede, glow, children }: { id: string; label: string; title: ReactNode; lede?: ReactNode; glow?: "left" | "right"; children: ReactNode }) {
   return (
-    <div className="liquid-glass mt-10 rounded-2xl p-6 md:p-8">
-      <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">Important</p>
-      <h3 className="mb-2 text-xl font-semibold">
-        Always study in the chat <Serif>attached to this folder.</Serif>
-      </h3>
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        In Claude, that's the Code tab with your vault folder open, or your Lacuna project. A chat anywhere else can't
-        see your notes or save your answers, so your Dashboard never learns from it. Setup reminds you, and so does
-        Start Here.
-      </p>
-    </div>
+    <Section id={id} glow={glow}>
+      <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
+        <div>
+          <motion.div {...fadeIn(0)}><Label>{label}</Label></motion.div>
+          <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">{title}</motion.h2>
+          {lede && <motion.p {...fadeUp(0.08)} className="mt-6 text-sm leading-relaxed text-muted-foreground">{lede}</motion.p>}
+        </div>
+        <motion.div {...fadeUp(0.08)}>{children}</motion.div>
+      </div>
+    </Section>
   );
 }
+
+function Rows({ rows }: { rows: { when: string; what: ReactNode }[] }) {
+  return (
+    <dl className="grid content-start border-b border-border/30">
+      {rows.map((d) => (
+        <div key={d.when} className="grid gap-1 border-t border-border/30 py-6 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt className="text-sm font-semibold">{d.when}</dt>
+          <dd className="text-sm leading-relaxed text-muted-foreground">{d.what}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+const UPDATE: { when: string; what: ReactNode }[] = [
+  { when: "Update the plugin", what: <>In Claude, open <B>Customize</B> → <B>Plugins</B> → <B>Add</B> → <B>Manage marketplaces</B>, find Lacuna's and choose <B>Check for updates</B>. Turn on <B>Sync automatically</B> there and you won't have to ask again. Then start a new session.</> },
+  { when: "Remove the plugin", what: <>In <B>Customize</B> → <B>Plugins</B>, open Lacuna, then its menu, and choose <B>Remove</B>. Your vault folder and everything in it stays.</> },
+  { when: "Update without the plugin", what: <>In your vault, say "update Lacuna". Only Lacuna's own files are replaced. If you changed one, a copy goes to <C>Archive/</C> first.</> },
+];
 
 export default function Install() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar current="install" />
       <main>
-        <PageHeader label="Setup guide · Mac & Windows · No terminal" title={<>Install <Serif>Lacuna</Serif></>}>
-          About ten minutes, once, and no terminal. You make a folder, open it in your AI, and paste one sentence. Your AI
-          puts Lacuna in the folder, asks about your exam, and walks you through opening it in Obsidian. That folder is
-          your vault: it holds everything.
+        <PageHeader label="Setup guide · No terminal" title={<>Install <Serif>Lacuna</Serif></>}>
+          Free, and about ten minutes, once. Add Lacuna to Claude, open a folder, and it sets itself up with you.{" "}
+          <A href="#other">Using another AI?</A> <A href="#move">Already have Lacuna?</A>
         </PageHeader>
 
-        <section className="px-6 sm:px-8 pb-20 md:px-28">
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-            <motion.div {...fadeUp(0)} className="liquid-glass rounded-2xl p-6 md:p-8">
-              <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">With Claude · Recommended</p>
-              <h2 className="mb-4 text-2xl font-semibold">
-                Install it <Serif>in one click.</Serif>
-              </h2>
-              <ol className="grid gap-3 text-sm leading-relaxed text-muted-foreground">
-                <li><span className="font-semibold text-foreground">1.</span> In Claude's desktop app, open <span className="text-foreground">Customize</span>, then <span className="text-foreground">Plugins</span>. Browse for <span className="text-foreground">Lacuna</span> and click Install.</li>
-                <li><span className="font-semibold text-foreground">2.</span> Make a folder for your vault (see step 1 below) and open it in the <span className="text-foreground">Code</span> tab.</li>
-                <li><span className="font-semibold text-foreground">3.</span> Say <span className="text-foreground">"set up Lacuna here"</span>. Claude asks about your exam, one question at a time.</li>
-              </ol>
-              <p id="move" className="mt-5 border-t border-border/30 pt-4 text-sm leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">Already have a Lacuna vault?</span> Install the plugin, open
-                your vault in the Code tab and say <span className="text-foreground">"move my vault to the plugin"</span>.
-                Claude shows what it will remove, only Lacuna's own files, and asks first. Your notes, misses, scores and
-                settings stay. After that, updates come with the plugin.
-              </p>
-            </motion.div>
-            <motion.div {...fadeUp(0.08)} className="liquid-glass rounded-2xl p-6 md:p-8">
-              <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">ChatGPT, Gemini or any AI</p>
-              <h2 className="mb-4 text-2xl font-semibold">
-                Paste <Serif>one line.</Serif>
-              </h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Open your vault folder in your AI and send this. It sets Lacuna up in a new folder, or updates the one you
-                have, and never touches your notes, misses or settings. Works in Claude too, without the plugin.
-              </p>
-              <CopyBox text={ONE_LINE} label="Copy" className="mt-4" />
-              <p className="mt-4 text-sm text-muted-foreground">
-                The steps below walk through the same thing in detail.
-              </p>
-            </motion.div>
+        <Split
+          id="setup"
+          label="With Claude · Recommended"
+          title={<>Five steps. <Serif>No terminal.</Serif></>}
+          lede={<>You need Claude's desktop app and a paid Claude plan.</>}
+        >
+          <Steps steps={CLAUDE} />
+          <div className="liquid-glass mt-10 rounded-2xl p-6 md:p-8">
+            <h3 className="mb-2 text-xl font-semibold">Always study <Serif>in that folder.</Serif></h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Open the same folder in the Code tab each time and say "teach me". A chat anywhere else can't see your notes
+              or save your answers.
+            </p>
           </div>
-        </section>
+        </Split>
 
-        <section className="px-6 sm:px-8 pb-24 md:px-28 md:pb-32">
-          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-3 md:gap-8">
-            {NEEDS.map((n, i) => (
-              <motion.div key={n.name} {...fadeUp(stagger(i))} className="text-center">
-                <div className="liquid-glass mx-auto mb-8 grid h-[160px] w-[160px] place-items-center rounded-full">
-                  <span className="font-serif text-3xl italic">{n.name}</span>
-                </div>
-                <h2 className="mb-2 text-base font-semibold">{n.name}</h2>
-                <p className="mx-auto max-w-xs text-sm text-muted-foreground">{n.text}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        <Split
+          id="move"
+          label="Already have Lacuna?"
+          title={<>Keep <Serif>everything.</Serif></>}
+          glow="right"
+        >
+          <p className="text-base leading-relaxed text-hero-subtitle">
+            Do steps 1 and 2 above, open your existing vault in the Code tab, start a new session and say{" "}
+            <B>"move my vault to the plugin"</B>.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Claude shows what it would remove, only Lacuna's own files, and asks first. Your notes, misses, scores and
+            settings stay. You can also leave your vault as it is: it keeps working without the plugin.
+          </p>
+        </Split>
 
-        <Section id="setup">
-          <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
-            <div>
-              <motion.div {...fadeIn(0)}><Label>Set it up</Label></motion.div>
-              <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">
-                Make a folder. <Serif>Paste one sentence.</Serif>
-              </motion.h2>
-              <motion.p {...fadeUp(0.08)} className="mt-6 text-sm text-muted-foreground">
-                No terminal. Mac and Windows work the same way.
-              </motion.p>
-            </div>
-            <motion.div {...fadeUp(0.08)}>
-              <Steps steps={SETUP} />
-              <AlwaysHere />
-            </motion.div>
-          </div>
-        </Section>
-
-        <Section id="connect" glow="right">
-          <motion.div {...fadeIn(0)}><Label>Connect your AI</Label></motion.div>
-          <motion.h2 {...fadeUp(0)} className="max-w-4xl text-4xl font-medium tracking-[-1.5px] md:text-6xl">
-            One place. <Serif>Your vault</Serif> attached.
-          </motion.h2>
-          <motion.p {...fadeUp(0.08)} className="mb-24 mt-8 max-w-3xl text-lg text-muted-foreground">
-            Use one place for Lacuna, attached to your vault folder, and do every session there. That's where you add files
-            and where tutoring happens. Because the AI works in the folder itself, every answer it logs lands in your vault
-            and your Dashboard stays up to date.
-          </motion.p>
-
-          <div className="mb-16 grid gap-12 md:grid-cols-3 md:gap-8">
-            {AIS.map((ai, i) => (
+        <Split
+          id="other"
+          label="ChatGPT, Gemini or another AI"
+          title={<>Paste <Serif>one line.</Serif></>}
+          lede={<>Your AI has to be able to open a folder on your computer and run small commands in it. If it can't, it will say so.</>}
+        >
+          <p className="text-base leading-relaxed text-hero-subtitle">
+            Make a folder for your vault, open it in your AI, and send this. It sets Lacuna up, or updates it if it's
+            already there.
+          </p>
+          <CopyBox text={ONE_LINE} label="Copy" className="mt-6" />
+          <div id="connect" className="mt-12 grid gap-10 sm:grid-cols-2">
+            {OTHERS.map((ai, i) => (
               <motion.div key={ai.name} {...fadeUp(stagger(i))}>
-                <div className="liquid-glass mx-auto mb-8 grid h-[200px] w-[200px] place-items-center rounded-full">
-                  <div className="text-center">
-                    <span className="block font-serif text-4xl italic">{ai.name}</span>
-                    {ai.tag && <span className="mt-2 block text-xs uppercase tracking-[3px] text-muted-foreground">{ai.tag}</span>}
-                  </div>
-                </div>
-                <h3 className="mb-2 text-center text-base font-semibold">{ai.name}</h3>
-                <p className="mb-6 text-center text-sm text-muted-foreground">{ai.lede}</p>
+                <h3 className="font-serif text-3xl italic">{ai.name}</h3>
+                <p className="mb-4 mt-2 text-sm text-muted-foreground">{ai.lede}</p>
                 <ol className="grid gap-3 text-sm leading-relaxed text-hero-subtitle/90">
                   {ai.steps.map((s, j) => (
                     <li key={j} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-2">
@@ -251,94 +206,36 @@ export default function Install() {
               </motion.div>
             ))}
           </div>
-          <motion.p {...fadeUp(0)} className="text-center text-sm text-muted-foreground">
-            Setup needs an AI that can run small commands in your folder. Claude's Code tab and Cowork can; if another app
-            can't, it will say so, and Claude is the fallback. These apps change often, so a menu may have a slightly
-            different name in your version.
-          </motion.p>
-        </Section>
+        </Split>
 
-        <Section id="daily" glow="left">
-          <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-            <div>
-              <motion.div {...fadeIn(0)}><Label>Use it every day</Label></motion.div>
-              <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">
-                Study the <Serif>top line.</Serif>
-              </motion.h2>
-            </div>
-            <dl className="grid content-start">
-              {DAILY.map((d, i) => (
-                <motion.div key={d.when} {...fadeUp(stagger(i))} className="grid gap-1 border-t border-border/30 py-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
-                  <dt className="text-sm font-semibold">{d.when}</dt>
-                  <dd className="text-sm leading-relaxed text-muted-foreground">{d.what}</dd>
-                </motion.div>
-              ))}
-            </dl>
-          </div>
-        </Section>
+        <Split id="daily" label="Use it every day" title={<>Study the <Serif>top line.</Serif></>} glow="left">
+          <Rows rows={DAILY} />
+        </Split>
 
-        <Section id="update" glow="right">
-          <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
-            <div>
-              <motion.div {...fadeIn(0)}><Label>Update Lacuna</Label></motion.div>
-              <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">
-                New version? <Serif>Say so.</Serif>
-              </motion.h2>
-              <motion.p {...fadeUp(0.08)} className="mt-6 text-sm text-muted-foreground">
-                Your notes, misses, scores, sessions and settings are never touched.
-              </motion.p>
-            </div>
-            <motion.div {...fadeUp(0.08)}>
-              <ol className="grid gap-8">
-                <li className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-border/30 pt-6">
-                  <span className="font-serif text-3xl italic text-muted-foreground">1</span>
-                  <div>
-                    <p className="text-base leading-relaxed text-hero-subtitle">
-                      <span className="font-semibold text-foreground">In your Lacuna chat, say "update Lacuna".</span>{" "}
-                      Your AI downloads the latest version, replaces only Lacuna's own files, and tells you what's new.
-                    </p>
-                    <p className="mt-3 text-sm text-muted-foreground">
-                      If you changed one of Lacuna's files, a copy is saved in <C>Archive/</C> first. Files that are yours to
-                      edit, like <C>Tutor/Rules.md</C> and your study plan, stay as you left them.
-                    </p>
-                  </div>
-                </li>
-                <li className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-border/30 pt-6">
-                  <span className="font-serif text-3xl italic text-muted-foreground">2</span>
-                  <div>
-                    <p className="text-base leading-relaxed text-hero-subtitle">
-                      <span className="font-semibold text-foreground">Your AI doesn't know how?</span>{" "}
-                      Vaults from before version 0.3.1 have no <C>System/update.py</C> yet. The first time, paste this into
-                      your Lacuna chat instead. After that, "update Lacuna" is all you need.
-                    </p>
-                    <CopyBox text={UPDATE_SENTENCE} label="Copy" className="mt-4" />
-                  </div>
-                </li>
-              </ol>
-            </motion.div>
-          </div>
-        </Section>
+        <Split
+          id="update"
+          label="Update or remove"
+          title={<>Your notes <Serif>stay put.</Serif></>}
+          lede={<>Updating or removing Lacuna never touches your notes, misses, scores or settings.</>}
+          glow="right"
+        >
+          <Rows rows={UPDATE} />
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            Set up before version 0.3.1, and "update Lacuna" doesn't work? Paste this once:
+          </p>
+          <CopyBox text={UPDATE_SENTENCE} label="Copy" className="mt-4" />
+        </Split>
 
-        <Section id="help">
-          <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-            <div>
-              <motion.div {...fadeIn(0)}><Label>If something goes wrong</Label></motion.div>
-              <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">
-                Quick <Serif>fixes.</Serif>
-              </motion.h2>
-            </div>
-            <motion.div {...fadeUp(0.08)}>
-              <Accordion type="single" collapsible className="border-t border-border/30">
-                {HELP.map((h, i) => (
-                  <AccordionItem key={i} value={`h${i}`}>
-                    <AccordionTrigger>{h.q}</AccordionTrigger>
-                    <AccordionContent>{h.a}</AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </motion.div>
-          </div>
-        </Section>
+        <Split id="help" label="If something goes wrong" title={<>Quick <Serif>fixes.</Serif></>}>
+          <Accordion type="single" collapsible className="border-t border-border/30">
+            {HELP.map((h, i) => (
+              <AccordionItem key={i} value={`h${i}`}>
+                <AccordionTrigger>{h.q}</AccordionTrigger>
+                <AccordionContent>{h.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Split>
       </main>
       <Footer />
     </div>

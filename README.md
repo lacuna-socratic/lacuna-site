@@ -25,4 +25,4 @@ Lacuna's own clips live in `public/videos/` and are copied to `dist/videos/` on 
 - `search.mp4`, `miss.mp4`, `gap.mp4`, `dashboard.mp4`: the How it works clips, real script output on a demo vault with made-up notes. Each has a zoomed-in `-phone.mp4` cut that screens under 768px get instead.
 - `graph-wide.mp4`: the Get Lacuna background
 
-The method and copy come from `.lacuna/docs/METHOD.md` in the Lacuna repo and the vault's own docs. Keep the setup sentence in `src/lib/utils.ts` the same as the install guide's.
+The method and copy come from `.lacuna/docs/METHOD.md` in the Lacuna repo and the vault's own docs. The marketplace name and the one line for other AIs are in `src/lib/utils.ts`.

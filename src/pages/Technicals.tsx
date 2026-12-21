@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { CopyLine, Footer, Label, Navbar, PageHeader, Section, Serif, fadeIn, fadeUp, stagger } from "@/components/site";
-import { LINKS, PLUGIN } from "@/lib/utils";
+import { LINKS, PLUGIN, REPO } from "@/lib/utils";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
@@ -12,8 +12,8 @@ const C = ({ children }: { children: ReactNode }) => <code>{children}</code>;
 
 const LAYERS = [
   { name: "Files", text: "Everything is plain Markdown and CSV in one folder. Obsidian reads it; nothing lives on a server." },
-  { name: "Engine", text: <>Five small Python scripts in <C>System/</C>. Python 3.9 or newer, standard library only, no network.</> },
-  { name: "AI", text: "Skills and prompts tell the AI how to tutor. It reads and writes the vault through the engine's scripts." },
+  { name: "Engine", text: <>Small Python scripts that run on your computer. Python 3.9 or newer, and nothing else to install.</> },
+  { name: "AI", text: "Skills and prompts tell the AI how to tutor. It searches your notes and saves your answers through the engine's scripts." },
 ];
 
 const TREE: [string, ReactNode][] = [
@@ -22,24 +22,49 @@ const TREE: [string, ReactNode][] = [
   ["Sources/", "Your notes, as Markdown. The tutor teaches only from these."],
   ["Inbox/", <>Drop new files here. <C>ingest.py</C> turns each into a note once.</>],
   ["Library/", "Your originals (PDF, Word). Left alone, and kept out of git."],
-  ["Weak Spots/", "One page per system listing your misses, built by the engine."],
+  ["Weak Spots/", "Your misses, one page per topic area and one per subject, built by the engine."],
   ["Sessions/", <>Tutoring logs, one file per session, written by <C>log.py</C>.</>],
-  ["Tutor/", "Your rules, the weekly plan, the coach's log, saved tutor progress, and the plain prompts."],
-  ["System/", <>The engine, your settings (<C>config.json</C>), the miss ledger and exam scores.</>],
-  [".claude/skills/", "The ten skills. Hidden in Obsidian."],
-  ["AGENTS.md", "The rules any AI follows in this folder, including how to run first-time setup."],
+  ["Tutor/", "Your rules, the weekly plan, the coach's log and saved tutor progress."],
+  ["Archive/", "Older copies of notes and of anything Lacuna replaced."],
+  ["System/", <>Your settings (<C>config.json</C>), the miss ledger and exam scores. Without the plugin, the engine is here too.</>],
   [".obsidian/", "Lacuna's Obsidian settings, so the folder opens ready to use. Hidden in Obsidian."],
-  [".lacuna/", "For developers: tests, sample data and the content check. Hidden in Obsidian. The website has its own repo."],
+];
+
+/* What a vault holds only when Lacuna is copied into it (the ZIP or the pasted line). The plugin keeps these itself. */
+const COPIED: [string, ReactNode][] = [
+  ["System/*.py", "The engine."],
+  [".claude/skills/", "The ten skills. Hidden in Obsidian."],
+  ["Tutor/Skills/", "The same method as plain prompts, for an AI that can't load skills."],
+  ["AGENTS.md", "The rules any AI follows in this folder, including how to run first-time setup."],
+  [".lacuna/", "For developers: tests, sample data and the content check. Hidden in Obsidian."],
 ];
 
 const ENGINE: [string, ReactNode][] = [
   ["lacuna.py", <>Builds the Dashboard, <C>Weak Spots/</C> (with a misses note per subject, grouped by block) and <C>System/brief.md</C> from your misses and session logs. <C>setup</C> runs first-run setup; <C>check</C> only validates.</>],
   ["find.py", <>Searches your notes under every name for a topic (<C>MI</C> also finds <C>myocardial infarction</C>) and prints matches as <C>file:line</C>, or <C>NOT IN YOUR NOTES</C>. Your own outlines come first, then forms and misses, then raw books, but every note is searched. This is how the tutor cites.</>],
-  ["synonyms.txt", <>Optional: your own other names for topics, read by <C>find.py</C>. Not included; your AI starts it only if a search misses a note written under another name. Abbreviations your notes spell out, like <C>diabetic ketoacidosis (DKA)</C>, are learned without it.</>],
   ["log.py", "Appends result lines to today's session log and refuses lines it can't read."],
-  ["ingest.py", <>Turns files in <C>Inbox/</C> into notes. Markdown, text, CSV, HTML and Word work out of the box; PDFs need <C>pdftotext</C> or <C>pypdf</C> and keep their page numbers.</>],
+  ["ingest.py", <>Turns files in <C>Inbox/</C> into notes. Markdown, text, CSV, HTML and Word work out of the box. PDFs also need <C>pdftotext</C> or <C>pypdf</C>, and keep their page numbers. A scanned PDF has no text to convert, so your AI has to transcribe it.</>],
   ["clean.py", <>Lists the pages of a converted PDF with nothing to study (cover, copyright, blank, index) and its running headers, and leaves them out only after you say OK. The original PDF is never changed.</>],
   ["tidy.py", "Finds duplicates and leftovers and writes a housekeeping report."],
+  ["guard.py", "Plugin only. Reminds Claude to save your answers before it stops."],
+  ["migrate.py", "Plugin only. Moves an older vault onto the plugin, removing only Lacuna's own unchanged files."],
+  ["update.py", "Not used with the plugin. Downloads the latest release from GitHub when you say \"update Lacuna\", and replaces only Lacuna's own files."],
+  ["vault.py", "Works out which folder is your vault, for the other scripts."],
+];
+
+/* With the plugin, Claude also gets these. They work as plain words too. */
+const COMMANDS: [string, string][] = [
+  ["/lacuna", "Set up a vault, move one onto the plugin, update, or see where you stand."],
+  ["/quiz", "Start a tutoring session on your weakest topic, or one you name."],
+  ["/log-misses", "Log a practice exam or question block, each miss with its reason."],
+  ["/import", "Bring new notes in, from the chat or from Inbox/."],
+];
+
+const RUNS: [string, ReactNode][] = [
+  ["When a session starts", <><C>lacuna.py</C> gives Claude Lacuna's rules and a one-line status. It does this in a folder that has <C>System/config.json</C>, the file setup creates, and stays silent in others.</>],
+  ["When Claude stops", <><C>guard.py</C> reads that session's transcript, which Claude keeps on your computer. If you've answered three or more tutoring questions since your last save, it asks Claude to save them first. It writes nothing itself.</>],
+  ["When you ask", "The skills and commands run the engine's scripts on your vault folder."],
+  ["Without the plugin", <>In a vault with its own copy of Lacuna, only the first one runs: <C>lacuna.py hello</C> prints the status. There's no save reminder.</>],
 ];
 
 const STATUSES = [
@@ -141,21 +166,28 @@ export default function Technicals() {
         <Section id="vault">
           <Heading label="The vault folder">One folder. <Serif>Everything</Serif> in it.</Heading>
           <motion.p {...fadeUp(0)} className="mb-12 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            The repo's top level is the vault. When you download Lacuna into a folder, that folder becomes your vault, and
-            setup happens in your AI chat, not a terminal. Everything you add (notes, misses, scores, settings, logs) is
-            kept out of git, so updating Lacuna never touches it.
+            Your vault is an ordinary folder you choose. Setup happens in your AI chat, not a terminal, and updating or
+            removing Lacuna never touches what you add: notes, misses, scores, settings and logs.
           </motion.p>
           <Rows rows={TREE} />
+          <p className="mb-6 mt-14 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            With the plugin, that's all: Lacuna's own files stay inside Claude. Set up with the ZIP or the pasted line
+            instead, and the folder also holds a copy of Lacuna itself:
+          </p>
+          <Rows rows={COPIED} />
           <p className="mt-8 text-sm text-muted-foreground">
             Nothing stores a full path, so you can move or rename the folder; a test fails if anything ever does. Reopen it
-            in Obsidian and your AI afterwards. When Claude opens the folder, a small hook runs <C>python3 System/lacuna.py hello</C>{" "}
-            to print a one-line status. It's local code only and never touches the network.
+            in Obsidian and your AI afterwards.
           </p>
         </Section>
 
         <Section id="engine">
-          <Heading label="The engine">Five scripts. <Serif>No network.</Serif></Heading>
+          <Heading label="The engine">Small scripts. <Serif>On your computer.</Serif></Heading>
           <Rows rows={ENGINE} />
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            You can also keep a list of your own other names for topics in <C>System/synonyms.txt</C>. Abbreviations your
+            notes spell out, like <C>diabetic ketoacidosis (DKA)</C>, are learned without it.
+          </p>
         </Section>
 
         <Section id="formats">
@@ -205,12 +237,11 @@ export default function Technicals() {
         </Section>
 
         <Section id="skills" glow="right">
-          <Heading label="Skills and prompts">Ten skills come with <Serif>the vault.</Serif></Heading>
+          <Heading label="Skills and prompts">Ten skills come with <Serif>Lacuna.</Serif></Heading>
           <motion.p {...fadeUp(0)} className="mb-16 max-w-3xl text-base leading-relaxed text-muted-foreground">
             A skill is a set of instructions your AI follows for one job. Each is a folder with a <C>SKILL.md</C> file: a
-            description that tells Claude when to use it, then the steps. They live in the vault's{" "}
-            <C>.claude/skills/</C>, where Claude finds them by itself. The same method is in <C>Tutor/Skills/</C> as plain text for ChatGPT, Gemini or any other
-            AI. The tutoring loop is adapted from Jane Street's open-source <A href={LINKS.janeStreet}>Socratic tutor skill</A> (MIT).
+            description that tells Claude when to use it, then the steps. Claude finds them by itself. The same method comes
+            as plain text for ChatGPT, Gemini or any other AI. The tutoring loop is adapted from Jane Street's open-source <A href={LINKS.janeStreet}>Socratic tutor skill</A> (MIT).
           </motion.p>
           <div className="grid gap-16 md:grid-cols-2">
             {SKILLS.map((g) => (
@@ -232,6 +263,9 @@ export default function Technicals() {
               </div>
             ))}
           </div>
+          <h3 className="mb-6 mt-16 text-xs uppercase tracking-[3px] text-muted-foreground">Commands you get with the plugin</h3>
+          <Rows rows={COMMANDS} />
+          <p className="mt-6 text-sm text-muted-foreground">You never have to type one: "quiz me" does the same as <C>/quiz</C>.</p>
         </Section>
 
         <Section id="checks">
@@ -239,9 +273,9 @@ export default function Technicals() {
             <div>
               <Heading label="The content check">Nothing copied. <Serif>No patients.</Serif></Heading>
               <motion.p {...fadeUp(0)} className="mb-8 text-sm leading-relaxed text-muted-foreground">
-                <C>.lacuna/scripts/content_check.py</C> runs before every commit and in CI. It blocks text copied from question
-                banks and review books (export markers, copyright lines, product names outside the README and site),
-                patient identifiers (record numbers, dates of birth, phone numbers, initials), and file types that are
+                <C>.lacuna/scripts/content_check.py</C> runs in CI on every change, and before each commit once you turn it on with the commands below. It blocks text copied from question
+                banks and review books (export markers, copyright lines, product names outside the README and docs),
+                patient identifiers (record numbers, dates of birth, phone numbers, initials), keys and email addresses, and file types that are
                 usually copyrighted (PDF, Word, slide decks, flashcard decks).
               </motion.p>
               <Code>{CHECK}</Code>
@@ -250,7 +284,7 @@ export default function Technicals() {
             <div>
               <Heading label="Contribute">Help <Serif>build it.</Serif></Heading>
               <motion.p {...fadeUp(0)} className="text-sm leading-relaxed text-muted-foreground">
-                Fixes to the engine, setup, skills and docs are welcome. Engine changes need a test and must stay Python
+                The website has its own repo. Fixes to the engine, setup, skills and docs are welcome. Engine changes need a test and must stay Python
                 3.9-compatible with no dependencies; setup is the <C>lacuna-setup</C> skill, so keep its steps working on Mac and Windows. Read{" "}
                 <A href={LINKS.contributing}>CONTRIBUTING.md</A> first, and never submit study material you don't have
                 the rights to, or anything about a patient.
@@ -264,48 +298,40 @@ export default function Technicals() {
         </Section>
 
         <Section id="plugin" glow="left">
-          <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
+          <Heading label="The Claude plugin">What it runs, <Serif>and when.</Serif></Heading>
+          <motion.p {...fadeUp(0)} className="mb-12 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            The plugin and the ZIP hold the same Lacuna. The plugin is installed once in Claude instead of being copied into
+            every vault. It adds about 1,100 tokens to each Claude session, in any folder, so Claude knows its skills are
+            there. It isn't in Anthropic's plugin directory, so Anthropic hasn't reviewed it: read the{" "}
+            <A href={REPO}>code</A> if you'd like to check it yourself.
+          </motion.p>
+          <Rows rows={RUNS} />
+          <div className="mt-20 grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
             <div>
-              <motion.div {...fadeIn(0)}><Label>Claude Code plugin</Label></motion.div>
-              <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">
-                Lacuna as <Serif>a plugin.</Serif>
-              </motion.h2>
-              <motion.p {...fadeUp(0.08)} className="mt-6 text-sm text-muted-foreground">
-                Most people install it from Claude's plugin directory (Customize, then Plugins). These steps are for people who use Claude Code in a terminal. The same Lacuna, installed once in Claude Code instead of
-                copied into each vault: your folder holds only your own notes, misses, Weak Spots, Dashboard and settings.
-                You also get <C>/quiz</C>, <C>/log-misses</C>, <C>/import</C> and <C>/lacuna status</C>. Not a terminal
-                user? The <A href="/install">install guide</A> gets you the same thing.
-              </motion.p>
+              <h3 className="text-3xl font-medium tracking-[-1px]">From <Serif>a terminal.</Serif></h3>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Only for people who already use Claude Code there. Everyone else can follow the{" "}
+                <A href="install.html">install guide</A>, which gets the same plugin. One installed from a terminal stays on
+                that computer; one installed in the app follows your Claude account.
+              </p>
             </div>
-            <motion.div {...fadeUp(0.08)}>
-              <ol className="grid gap-8">
-                {[
-                  { t: "Add Lacuna's marketplace.", b: <>In Claude Code (run <C>claude</C> in a terminal). Typed into Claude's desktop chat, it opens the plugins page instead.</>, cmd: PLUGIN.add },
-                  { t: "Install the plugin.", b: <>Pick the default scope when it asks.</>, cmd: PLUGIN.install },
-                  { t: "Set up a vault.", b: <>Start Claude Code in the folder you want as your vault, then:</>, cmd: PLUGIN.setup },
-                ].map((s, i) => (
-                  <li key={i} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-border/30 pt-6">
-                    <span className="font-serif text-3xl italic text-muted-foreground">{i + 1}</span>
-                    <div>
-                      <p className="text-base leading-relaxed text-hero-subtitle">
-                        <span className="font-semibold text-foreground">{s.t} </span>{s.b}
-                      </p>
-                      <CopyLine text={s.cmd} prompt="" className="mt-4" />
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div id="migrate" className="liquid-glass mt-10 rounded-2xl p-6 md:p-8">
-                <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">Already have a vault from the ZIP?</p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Install the plugin, start Claude Code in your vault and type <C>{PLUGIN.migrate}</C>. It lists which of
-                  Lacuna's copied files it would remove and asks first. Your notes, sessions, misses, scores, settings,
-                  Weak Spots and anything you changed stay where they are. Updates then come through Claude Code:
-                  <C> claude plugin update lacuna@lacuna-socratic</C>.
-                </p>
-                <CopyLine text={PLUGIN.migrate} prompt="" className="mt-4" />
-              </div>
-            </motion.div>
+            <ol className="grid gap-8">
+              {[
+                { t: "Add Lacuna's marketplace.", b: <>Inside Claude Code:</>, cmd: PLUGIN.add },
+                { t: "Install the plugin.", b: <>Then start a new session, or type <C>/reload-plugins</C>.</>, cmd: PLUGIN.install },
+                { t: "Set up a vault.", b: <>In the folder you want as your vault. For a vault you already have, say "move my vault to the plugin" instead.</>, cmd: PLUGIN.setup },
+              ].map((x, i) => (
+                <li key={i} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-t border-border/30 pt-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
+                  <span className="font-serif text-3xl italic text-muted-foreground">{i + 1}</span>
+                  <div>
+                    <p className="text-base leading-relaxed text-hero-subtitle">
+                      <span className="font-semibold text-foreground">{x.t} </span>{x.b}
+                    </p>
+                    <CopyLine text={x.cmd} prompt="" className="mt-4" />
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </Section>
 
@@ -314,8 +340,8 @@ export default function Technicals() {
             <div>
               <Heading label="Privacy">Your notes <Serif>stay yours.</Serif></Heading>
               <motion.p {...fadeUp(0)} className="text-sm leading-relaxed text-muted-foreground">
-                Lacuna has no accounts, no server and no tracking inside the vault. Its scripts never send anything over
-                the network. The only download is Lacuna itself, from GitHub, when you set it up.
+                Lacuna has no accounts, no server and no tracking inside the vault. Its scripts never send your notes or
+                answers anywhere. The only download is Lacuna itself, from GitHub, when you set it up or update it.
               </motion.p>
               <motion.p {...fadeUp(0)} className="mt-6 text-sm leading-relaxed text-muted-foreground">
                 The AI app you connect reads the files you let it read, under that app's own privacy terms. Lacuna
@@ -324,7 +350,7 @@ export default function Technicals() {
               </motion.p>
               <motion.p {...fadeUp(0)} className="mt-6 text-sm leading-relaxed text-muted-foreground">
                 This website sets no cookies and has no forms. It is hosted on Cloudflare, which handles visitors' IP
-                addresses to serve and protect the site, and it counts page views with Cloudflare Web Analytics,
+                addresses to serve and protect the site, and page views may be counted with Cloudflare Web Analytics,
                 which is cookie-free and doesn't track you across sites. GitHub counts downloads of the ZIP.
               </motion.p>
             </div>
