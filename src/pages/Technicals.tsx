@@ -271,7 +271,7 @@ export default function Technicals() {
                 Lacuna as <Serif>a plugin.</Serif>
               </motion.h2>
               <motion.p {...fadeUp(0.08)} className="mt-6 text-sm text-muted-foreground">
-                For people who use Claude Code in a terminal. The same Lacuna, installed once in Claude Code instead of
+                Most people install it from Claude's plugin directory (Customize, then Plugins). These steps are for people who use Claude Code in a terminal. The same Lacuna, installed once in Claude Code instead of
                 copied into each vault: your folder holds only your own notes, misses, Weak Spots, Dashboard and settings.
                 You also get <C>/quiz</C>, <C>/log-misses</C>, <C>/import</C> and <C>/lacuna status</C>. Not a terminal
                 user? The <A href="/install">install guide</A> gets you the same thing.

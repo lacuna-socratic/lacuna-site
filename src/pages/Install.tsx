@@ -96,7 +96,9 @@ const HELP = [
   { q: "Can I move or rename my vault later?", a: <>Yes. Nothing in Lacuna stores where the folder lives. Close Obsidian and your AI, move the folder, then open it from the new place in both.</> },
   { q: "Want to change your exam date or settings later?", a: <>Tell your AI, in your Lacuna chat: "change my exam date to …".</> },
   { q: "Not sure which version you have?", a: <>Say "update Lacuna" anyway (or paste the sentence under <A href="#update">Update Lacuna</A>). It works out your version itself and says "up to date" if there's nothing new.</> },
-  { q: "Is there a Claude Code plugin?", a: <>Yes, for people comfortable with Claude Code in a terminal. The steps are on the <A href="/technicals#plugin">Technicals page</A>. Everyone else: the steps above give you the same Lacuna.</> },
+  { q: "Plugin or pasted line: which should I use?", a: <>With Claude, the plugin: it installs in one click, updates itself and keeps your folder to just your own files. With any other AI, the pasted line. Both give you the same Lacuna.</> },
+  { q: "I installed the plugin but my vault still has Lacuna's files", a: <>Open the vault in Claude's Code tab and say "move my vault to the plugin". Until you do, your vault keeps working as it is.</> },
+  { q: "Using Claude Code in a terminal?", a: <>The commands are on the <A href="/technicals#plugin">Technicals page</A>.</> },
   { q: "Still stuck?", a: <><A href={LINKS.issues}>Open a setup-help issue.</A> Never paste your notes or anything about a patient.</> },
 ];
 
@@ -149,18 +151,39 @@ export default function Install() {
         </PageHeader>
 
         <section className="px-6 sm:px-8 pb-20 md:px-28">
-          <motion.div {...fadeUp(0)} className="liquid-glass mx-auto max-w-4xl rounded-2xl p-6 md:p-8">
-            <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">The quick way</p>
-            <h2 className="mb-2 text-2xl font-semibold">
-              New, or updating? <Serif>Paste one line.</Serif>
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Open your vault folder in your AI (in Claude's desktop app, the Code tab), paste this, and send it. Your AI
-              works out whether to set Lacuna up or update it, and never touches your notes, misses or settings. The steps
-              below say the same thing in more detail.
-            </p>
-            <CopyBox text={ONE_LINE} label="Copy" className="mt-4" />
-          </motion.div>
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+            <motion.div {...fadeUp(0)} className="liquid-glass rounded-2xl p-6 md:p-8">
+              <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">With Claude · Recommended</p>
+              <h2 className="mb-4 text-2xl font-semibold">
+                Install it <Serif>in one click.</Serif>
+              </h2>
+              <ol className="grid gap-3 text-sm leading-relaxed text-muted-foreground">
+                <li><span className="font-semibold text-foreground">1.</span> In Claude's desktop app, open <span className="text-foreground">Customize</span>, then <span className="text-foreground">Plugins</span>. Browse for <span className="text-foreground">Lacuna</span> and click Install.</li>
+                <li><span className="font-semibold text-foreground">2.</span> Make a folder for your vault (see step 1 below) and open it in the <span className="text-foreground">Code</span> tab.</li>
+                <li><span className="font-semibold text-foreground">3.</span> Say <span className="text-foreground">"set up Lacuna here"</span>. Claude asks about your exam, one question at a time.</li>
+              </ol>
+              <p id="move" className="mt-5 border-t border-border/30 pt-4 text-sm leading-relaxed text-muted-foreground">
+                <span className="font-semibold text-foreground">Already have a Lacuna vault?</span> Install the plugin, open
+                your vault in the Code tab and say <span className="text-foreground">"move my vault to the plugin"</span>.
+                Claude shows what it will remove, only Lacuna's own files, and asks first. Your notes, misses, scores and
+                settings stay. After that, updates come with the plugin.
+              </p>
+            </motion.div>
+            <motion.div {...fadeUp(0.08)} className="liquid-glass rounded-2xl p-6 md:p-8">
+              <p className="mb-2 text-xs uppercase tracking-[3px] text-muted-foreground">ChatGPT, Gemini or any AI</p>
+              <h2 className="mb-4 text-2xl font-semibold">
+                Paste <Serif>one line.</Serif>
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Open your vault folder in your AI and send this. It sets Lacuna up in a new folder, or updates the one you
+                have, and never touches your notes, misses or settings. Works in Claude too, without the plugin.
+              </p>
+              <CopyBox text={ONE_LINE} label="Copy" className="mt-4" />
+              <p className="mt-4 text-sm text-muted-foreground">
+                The steps below walk through the same thing in detail.
+              </p>
+            </motion.div>
+          </div>
         </section>
 
         <section className="px-6 sm:px-8 pb-24 md:px-28 md:pb-32">
