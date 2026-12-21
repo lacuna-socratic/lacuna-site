@@ -303,7 +303,7 @@ export default function Technicals() {
           <Heading label="The Claude plugin">What it runs, <Serif>and when.</Serif></Heading>
           <motion.p {...fadeUp(0)} className="mb-12 max-w-3xl text-base leading-relaxed text-muted-foreground">
             The plugin and the ZIP hold the same Lacuna. The plugin is installed once in Claude instead of being copied into
-            every vault. It adds about 1,100 tokens to each Claude session, in any folder, so Claude knows its skills are
+            every vault. It adds about 1,200 tokens to each Claude session, in any folder, so Claude knows its skills are
             there. It isn't in Anthropic's plugin directory, so Anthropic hasn't reviewed it: read the{" "}
             <A href={REPO}>code</A> if you'd like to check it yourself.
           </motion.p>
