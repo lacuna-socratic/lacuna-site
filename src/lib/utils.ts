@@ -34,9 +34,8 @@ export const REPO = "https://github.com/lacuna-socratic/lacuna";
 
 export const ZIP = `${REPO}/releases/latest/download/lacuna.zip`;
 
-/** The one sentence a student pastes into their AI. It downloads the release ZIP, so GitHub counts AI installs too.
- *  Same wording as README.md (a test checks) and what the lacuna-setup skill expects. */
-export const SETUP_SENTENCE = `Set up Lacuna in this folder. Download ${ZIP}, unzip it here, and move everything from the lacuna folder inside it into this folder, hidden files too. Don't delete or overwrite anything already here. Then read AGENTS.md and set me up, one question at a time.`;
+/** What a student types under Customize > Plugins > Add > Add marketplace in the Claude app. */
+export const MARKETPLACE = "lacuna-socratic/lacuna";
 
 /* For a vault from before v0.3.1, which has no updater yet. Runs the new release's own updater on this folder. */
 export const UPDATE_SENTENCE = `Update Lacuna in this folder. Download ${ZIP} into a new temporary folder outside this one, unzip it there, and run its updater on this folder: python3 "<temporary folder>/lacuna/System/update.py" --vault "<this folder>". It only replaces Lacuna's own files and never touches my notes, misses or settings. Show me what it printed, then delete the temporary folder.`;
@@ -45,12 +44,11 @@ export const UPDATE_SENTENCE = `Update Lacuna in this folder. Download ${ZIP} in
  *  and works out which case the folder is. The Install page is built by JavaScript, so an AI can't read it. */
 export const ONE_LINE = "Read https://lacunamethod.net/start.txt and follow it to set up or update Lacuna in this folder.";
 
-/* The Claude Code plugin: the repo is its own marketplace (.claude-plugin/). Commands run in Claude Code, not the chat app. */
+/* The same plugin from a terminal: the repo is its own marketplace (.claude-plugin/). */
 export const PLUGIN = {
   add: "/plugin marketplace add lacuna-socratic/lacuna",
   install: "/plugin install lacuna@lacuna-socratic",
   setup: "/lacuna setup",
-  migrate: "/lacuna migrate",
 };
 
 export const LINKS = {

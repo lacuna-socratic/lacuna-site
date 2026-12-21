@@ -2,10 +2,10 @@ import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, FileText, MessageCircleQuestion, Target } from "lucide-react";
 import {
-  CopyBox, Footer, Label, LogoMark, LoopVideo, Navbar, Section, Serif, fadeIn, fadeUp, scrollToSection, stagger,
+  CopyLine, Footer, Label, LogoMark, LoopVideo, Navbar, Section, Serif, fadeIn, fadeUp, scrollToSection, stagger,
 } from "@/components/site";
 import { Button } from "@/components/ui/button";
-import { LINKS, SETUP_SENTENCE, VIDEOS } from "@/lib/utils";
+import { LINKS, MARKETPLACE, VIDEOS } from "@/lib/utils";
 
 const PARTS = [
   {
@@ -38,7 +38,7 @@ const FEATURES = [
   { title: "Misses", text: "Five specific error reasons, because each one has a different fix. When most misses are reasoning, more reading won't solve it, and Lacuna tells you." },
   { title: "Retest", text: "Missed topics return cold 3, 10 and 30 days out, and only reach Fixed after cold recall on separate days plus a later practice exam." },
   { title: "Honest", text: "A lucky guess earns zero credit. Sure-and-wrong answers get their own list, and systems never tested are listed, biggest share of the exam first." },
-  { title: "Skills", text: "Ten skills come with the vault. Claude picks the right one when you say the phrase; other AIs get the same steps as plain prompts." },
+  { title: "Skills", text: "Ten skills come with Lacuna. Claude picks the right one when you say the phrase; other AIs get the same steps as plain prompts." },
 ];
 
 const SESSION = [
@@ -83,7 +83,7 @@ function Hero() {
 
         <motion.div {...fadeUp(0.14)} className="liquid-glass mt-10 flex w-full max-w-lg flex-col items-stretch gap-2 rounded-3xl p-2 sm:flex-row sm:items-center sm:rounded-full">
           <p className="min-w-0 flex-1 px-4 pb-1 pt-2 text-center text-sm text-muted-foreground sm:truncate sm:py-0 sm:text-left">
-            Make a folder. Open it in your AI. Say "set me up".
+            Add it to Claude. Open a folder. Say "set up Lacuna here".
           </p>
           <motion.a
             href="#get"
@@ -334,16 +334,15 @@ function GetLacuna() {
         <motion.div {...fadeIn(0)} className="mb-8"><LogoMark size="lg" /></motion.div>
         <motion.h2 {...fadeUp(0)} className="font-serif text-5xl italic md:text-7xl">Get Lacuna</motion.h2>
         <motion.p {...fadeUp(0.08)} className="mt-6 text-lg text-muted-foreground">
-          Free to keep forever. Mac and Windows, no terminal. Make a folder for your vault, open it in your AI (Claude
-          recommended), and paste this. Your AI downloads Lacuna into the folder and sets it up with you, Obsidian
-          included.
+          Free to keep forever, and no terminal. In Claude's desktop app, open Customize, then Plugins, then Add, then
+          Add marketplace, and paste this. Then follow the short guide.
         </motion.p>
         <motion.div {...fadeUp(0.14)} className="mt-10 w-full max-w-lg">
-          <CopyBox text={SETUP_SENTENCE} />
+          <CopyLine text={MARKETPLACE} prompt="" />
         </motion.div>
         <motion.div {...fadeUp(0.18)} className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button asChild><a href={LINKS.zip}>Download ZIP</a></Button>
-          <Button asChild variant="glass"><a href="install.html">Install guide</a></Button>
+          <Button asChild><a href="install.html">Install guide</a></Button>
+          <Button asChild variant="glass"><a href="install.html#other">Using another AI?</a></Button>
         </motion.div>
         <motion.p {...fadeUp(0.21)} className="mt-8 max-w-md text-sm text-muted-foreground">
           Always study in the AI chat attached to that folder: it's the only place your answers get saved.
