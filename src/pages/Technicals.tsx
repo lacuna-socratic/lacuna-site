@@ -19,13 +19,14 @@ const LAYERS = [
 const TREE: [string, ReactNode][] = [
   ["Start Here.md", "First page to open in Obsidian."],
   ["Dashboard.md", "What to do next, built by the engine. Don't edit it by hand."],
-  ["Sources/", "Your notes, as Markdown. The tutor teaches only from these."],
-  ["Inbox/", <>Drop new files here. <C>ingest.py</C> turns each into a note once.</>],
+  ["Sources/", "Your notes, one folder per subject. For Step, setup asks whether that means body systems or clerkships. Books and flashcards sit in their own folder inside it, and a subject with more than 10 notes is also sorted by kind. The tutor teaches only from these."],
+  ["Inbox/", <>Drop new files here. Lacuna files what it recognizes and asks you about the rest.</>],
   ["Library/", "Your originals (PDF, Word). Left alone, and kept out of git."],
-  ["Weak Spots/", "Your misses, one page per topic area and one per subject, built by the engine."],
+  ["Weak Spots/", "Your misses, one page per topic area and one per subject, linked to your own notes. Built by the engine."],
   ["Sessions/", <>Tutoring logs, one file per session, written by <C>log.py</C>.</>],
   ["Tutor/", "Your rules, the weekly plan, the coach's log and saved tutor progress."],
   ["Archive/", "Older copies of notes and of anything Lacuna replaced."],
+  ["AGENTS.md", "The rules an AI follows here. With the plugin, a short version."],
   ["System/", <>Your settings (<C>config.json</C>), the miss ledger and exam scores. Without the plugin, the engine is here too.</>],
   [".obsidian/", "Lacuna's Obsidian settings, so the folder opens ready to use. Hidden in Obsidian."],
 ];
@@ -33,9 +34,8 @@ const TREE: [string, ReactNode][] = [
 /* What a vault holds only when Lacuna is copied into it (the ZIP or the pasted line). The plugin keeps these itself. */
 const COPIED: [string, ReactNode][] = [
   ["System/*.py", "The engine."],
-  [".claude/skills/", "The ten skills. Hidden in Obsidian."],
+  [".claude/skills/", "The eleven skills. Hidden in Obsidian."],
   ["Tutor/Skills/", "The same method as plain prompts, for an AI that can't load skills."],
-  ["AGENTS.md", "The rules any AI follows in this folder, including how to run first-time setup."],
   [".lacuna/", "For developers: tests, sample data and the content check. Hidden in Obsidian."],
 ];
 
@@ -43,9 +43,10 @@ const ENGINE: [string, ReactNode][] = [
   ["lacuna.py", <>Builds the Dashboard, <C>Weak Spots/</C> (with a misses note per subject, grouped by block) and <C>System/brief.md</C> from your misses and session logs. <C>setup</C> runs first-run setup; <C>check</C> only validates.</>],
   ["find.py", <>Searches your notes under every name for a topic (<C>MI</C> also finds <C>myocardial infarction</C>) and prints matches as <C>file:line</C>, or <C>NOT IN YOUR NOTES</C>. Your own outlines come first, then forms and misses, then raw books, but every note is searched. This is how the tutor cites.</>],
   ["log.py", "Appends result lines to today's session log and refuses lines it can't read."],
-  ["ingest.py", <>Turns files in <C>Inbox/</C> into notes. Markdown, text, CSV, HTML and Word work out of the box. PDFs also need <C>pdftotext</C> or <C>pypdf</C>, and keep their page numbers. A scanned PDF has no text to convert, so your AI has to transcribe it.</>],
+  ["ingest.py", <>Turns files in <C>Inbox/</C> into notes and files them by subject. Markdown, text, CSV, HTML and Word work out of the box. PDFs also need <C>pdftotext</C> or <C>pypdf</C>, and keep their page numbers. A scanned PDF has no text to convert, so your AI has to transcribe it.</>],
   ["clean.py", <>Lists the pages of a converted PDF with nothing to study (cover, copyright, blank, index) and its running headers, and leaves them out only after you say OK. The original PDF is never changed.</>],
-  ["tidy.py", "Finds duplicates and leftovers and writes a housekeeping report."],
+  ["organize.py", "Files notes that are in the wrong place. It shows the plan first, never deletes, renames or edits a note, logs every move, and can undo it."],
+  ["tidy.py", "Finds copies, leftovers and one topic logged under two codes, and writes a housekeeping report."],
   ["guard.py", "Plugin only. Reminds Claude to save your answers before it stops."],
   ["migrate.py", "Plugin only. Moves an older vault onto the plugin, removing only Lacuna's own unchanged files."],
   ["update.py", "Not used with the plugin. Downloads the latest release from GitHub when you say \"update Lacuna\", and replaces only Lacuna's own files."],
@@ -54,14 +55,14 @@ const ENGINE: [string, ReactNode][] = [
 
 /* With the plugin, Claude also gets these. They work as plain words too. */
 const COMMANDS: [string, string][] = [
-  ["/lacuna", "Set up a vault, move one onto the plugin, update, or see where you stand."],
+  ["/lacuna", "Set up a vault, move one onto the plugin, organize your notes, update, or see where you stand."],
   ["/quiz", "Start a tutoring session on your weakest topic, or one you name."],
   ["/log-misses", "Log a practice exam or question block, each miss with its reason."],
   ["/import", "Bring new notes in, from the chat or from Inbox/."],
 ];
 
 const RUNS: [string, ReactNode][] = [
-  ["When a session starts", <><C>lacuna.py</C> gives Claude Lacuna's rules and a one-line status. It does this in a folder that has <C>System/config.json</C>, the file setup creates, and stays silent in others.</>],
+  ["When a session starts", <><C>lacuna.py</C> gives Claude Lacuna's rules and a one-line status. It does this only in a folder Lacuna set up, and stays silent in others.</>],
   ["When Claude stops", <><C>guard.py</C> reads that session's transcript, which Claude keeps on your computer. If you've answered three or more tutoring questions since your last save, it asks Claude to save them first. It writes nothing itself.</>],
   ["When you ask", "The skills and commands run the engine's scripts on your vault folder."],
   ["Without the plugin", <>In a vault with its own copy of Lacuna, only the first one runs: <C>lacuna.py hello</C> prints the status. There's no save reminder.</>],
@@ -83,6 +84,7 @@ const SKILLS: { group: string; items: [string, string, string][] }[] = [
       ["lacuna-tutor", "teach me", "Starts or resumes a session on your weakest topics and saves every answer."],
       ["socratic-tutor", "runs inside the tutor", "The question loop: diagnostic, skill map, one question at a time, strict grading."],
       ["lacuna-sync", "sync", "Turns new files in Inbox/ into notes, logs practice exam misses and scores, and rebuilds the Dashboard."],
+      ["lacuna-organize", "organize my vault", "Files your notes by subject. You see every move first, and \"undo the last organize\" puts them back."],
       ["lacuna-coach", "weekly review", "Looks at real results, changes at most one thing, and tells you what to do next week."],
       ["lacuna-tidy", "tidy", "Cleans up housekeeping: duplicate note names and leftover download names."],
     ],
@@ -166,7 +168,7 @@ export default function Technicals() {
         <Section id="vault">
           <Heading label="The vault folder">One folder. <Serif>Everything</Serif> in it.</Heading>
           <motion.p {...fadeUp(0)} className="mb-12 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            Your vault is an ordinary folder you choose. Setup happens in your AI chat, not a terminal, and updating or
+            Your vault is an ordinary folder you choose. Each folder below appears when there's something to put in it. Setup happens in your AI chat, not a terminal, and updating or
             removing Lacuna never touches what you add: notes, misses, scores, settings and logs.
           </motion.p>
           <Rows rows={TREE} />
@@ -237,7 +239,7 @@ export default function Technicals() {
         </Section>
 
         <Section id="skills" glow="right">
-          <Heading label="Skills and prompts">Ten skills come with <Serif>Lacuna.</Serif></Heading>
+          <Heading label="Skills and prompts">Eleven skills come with <Serif>Lacuna.</Serif></Heading>
           <motion.p {...fadeUp(0)} className="mb-16 max-w-3xl text-base leading-relaxed text-muted-foreground">
             A skill is a set of instructions your AI follows for one job. Each is a folder with a <C>SKILL.md</C> file: a
             description that tells Claude when to use it, then the steps. Claude finds them by itself. The same method comes

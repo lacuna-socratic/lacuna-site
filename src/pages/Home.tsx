@@ -33,12 +33,12 @@ const PARTS = [
 ];
 
 const FEATURES = [
-  { title: "Inbox", text: "Drop your own notes, lecture handouts, or exports from material you own into Inbox/. Lacuna turns each file into a clean Markdown note and files it by subject." },
+  { title: "Inbox", text: "Drop your own notes, lecture handouts, or exports from material you own into Inbox/. Lacuna turns each file into a clean Markdown note, files it by subject, and asks when it isn't sure." },
   { title: "Outline", text: "Turn chapters from a review book you own into decision-first blocks built for clinical stems: the finding, the next best step, and the trap." },
   { title: "Misses", text: "Five specific error reasons, because each one has a different fix. When most misses are reasoning, more reading won't solve it, and Lacuna tells you." },
   { title: "Retest", text: "Missed topics return cold 3, 10 and 30 days out, and only reach Fixed after cold recall on separate days plus a later practice exam." },
   { title: "Honest", text: "A lucky guess earns zero credit. Sure-and-wrong answers get their own list, and systems never tested are listed, biggest share of the exam first." },
-  { title: "Skills", text: "Ten skills come with Lacuna. Claude picks the right one when you say the phrase; other AIs get the same steps as plain prompts." },
+  { title: "Skills", text: "Eleven skills come with Lacuna. Claude picks the right one when you say the phrase; other AIs get the same steps as plain prompts." },
 ];
 
 const SESSION = [

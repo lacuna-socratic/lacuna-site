@@ -64,7 +64,7 @@ const OTHERS: { name: string; lede: string; steps: ReactNode[] }[] = [
 
 const DAILY = [
   { when: "Every day", what: <>Open your vault folder in your AI (in Claude, the Code tab) and say "teach me". The Dashboard in Obsidian shows what's next.</> },
-  { when: "New notes", what: <>Attach them in that chat, or drop them in <C>Inbox/</C> and say "sync".</> },
+  { when: "New notes", what: <>Attach them in that chat, or drop them in <C>Inbox/</C> and say "sync". Already have a pile of notes in the folder? Say "organize my vault": you see every move first, and can undo it.</> },
   { when: "After a practice exam", what: <>Take it timed, alone, nothing looked up. Attach the results with one line on how you took it, then say "sync".</> },
   { when: "Once a week", what: <>Say "weekly review".</> },
   { when: "When you guess", what: <>Say so. A guess earns no credit, and that keeps the Dashboard honest.</> },
