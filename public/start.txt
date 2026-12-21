@@ -18,10 +18,10 @@ Decide which case this folder is, then follow only that case.
    Run its updater on this folder: python3 "<temporary folder>/lacuna/System/update.py" --vault "<this folder>"
    Show the student what it printed, then delete the temporary folder.
 
-3. This folder has System/config.json but no System/lacuna.py (it uses the Claude Code plugin):
-   Lacuna updates through Claude Code. Ask the student to run these in Claude Code, then start a new session:
-     claude plugin marketplace update lacuna-socratic
-     claude plugin update lacuna@lacuna-socratic
+3. This folder has System/config.json but no System/lacuna.py (it uses the Lacuna plugin):
+   Lacuna updates with the plugin. Run `claude plugin list` to find Lacuna's marketplace, then
+   `claude plugin update lacuna@<marketplace>`, and ask the student to start a new session. If you can't run
+   commands, ask them to open Customize, then Plugins, in Claude and update Lacuna there.
 
 4. Lacuna isn't here yet:
    Download the ZIP above, unzip it here, and move everything from the lacuna folder inside it into this
