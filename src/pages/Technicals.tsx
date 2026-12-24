@@ -42,7 +42,7 @@ const COPIED: [string, ReactNode][] = [
 const ENGINE: [string, ReactNode][] = [
   ["lacuna.py", <>Builds the Dashboard, <C>Weak Spots/</C> (with a misses note per subject, grouped by block) and <C>System/brief.md</C> from your misses and session logs. <C>setup</C> runs first-run setup; <C>check</C> only validates.</>],
   ["find.py", <>Searches your notes under every name for a topic (<C>MI</C> also finds <C>myocardial infarction</C>) and prints matches as <C>file:line</C>, or <C>NOT IN YOUR NOTES</C>. Your own outlines come first, then forms and misses, then raw books, but every note is searched. This is how the tutor cites.</>],
-  ["log.py", "Appends result lines to today's session log and refuses lines it can't read."],
+  ["log.py", "Appends result lines to today's session log, refuses lines it can't read, then updates the Dashboard."],
   ["ingest.py", <>Turns files in <C>Inbox/</C> into notes and files them by subject. Markdown, text, CSV, HTML and Word work out of the box. PDFs also need <C>pdftotext</C> or <C>pypdf</C>, and keep their page numbers. A scanned PDF has no text to convert, so your AI has to transcribe it.</>],
   ["clean.py", <>Lists the pages of a converted PDF with nothing to study (cover, copyright, blank, index) and its running headers, and leaves them out only after you say OK. The original PDF is never changed.</>],
   ["organize.py", "Files notes that are in the wrong place. It shows the plan first, never deletes, renames or edits a note, logs every move, and can undo it."],
@@ -73,7 +73,7 @@ const STATUSES = [
   { name: "Retesting", text: "One cold correct answer. Next retest in 3 days." },
   { name: "Holding", text: "Two in a row on different days. Next retest in 10 days, then every 30." },
   { name: "Fixed", text: "Two cold correct answers on different days, then right on a later practice exam." },
-  { name: "Didn't transfer", text: "Passed in tutoring, missed again on a practice exam. Ranked highest." },
+  { name: "Didn't transfer", text: "Right once, then missed on a practice exam. Ranked highest until you get it right cold on two different days." },
 ];
 
 const SKILLS: { group: string; items: [string, string, string][] }[] = [
@@ -234,7 +234,8 @@ export default function Technicals() {
             A topic's score is the square root of its evidence (recent misses count more, halving every 180 days), times
             a status factor (Didn't transfer 1.5, Open 1, Retesting 0.6, Holding 0.3, Fixed 0.05), times 1.25 if you
             missed it on more than one source, times the system's share of the exam relative to the average system. A
-            guess, a hint or a wrong answer resets the streak, and only one correct answer a day counts.
+            guess, a hint or a wrong answer resets the streak, and only one correct answer a day counts, in tutoring or on a
+            practice exam.
           </motion.p>
         </Section>
 

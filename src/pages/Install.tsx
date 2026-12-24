@@ -53,11 +53,11 @@ const OTHERS: { name: string; lede: string; steps: ReactNode[] }[] = [
   },
   {
     name: "Gemini",
-    lede: "The Mac app, which currently needs Google's top paid plan to open a folder.",
+    lede: "The desktop app on a Mac, or on Windows 11 (24H2 or later). Google requires a personal account and age 18+, and doesn't offer this in the EEA, UK, Switzerland or Nigeria.",
     steps: [
-      <>Add your vault folder under Connected folders.</>,
-      <>Send the line above in a chat with that folder attached. If it can't download, get the <A href={LINKS.zip}>ZIP</A> yourself, unzip it into your folder and say "set me up".</>,
-      <>Study with that folder attached every time.</>,
+      <>Below the text box, click <B>Task</B>. Then add your vault folder. On a Mac: under Connected folders, click Add Mac folder. On Windows: click Folder, then Add new folder.</>,
+      <>Send the line above in that task. We haven't tested whether Gemini can run Lacuna's scripts, so if it says it can't, use Claude or ChatGPT instead.</>,
+      <>Start each study session as a task with that folder attached.</>,
     ],
   },
 ];
