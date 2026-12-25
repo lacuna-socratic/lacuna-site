@@ -43,6 +43,21 @@
   a, button { -webkit-tap-highlight-color: transparent; }
 }
 
+/* What a phone or tablet sees instead of the install buttons: Lacuna can only be set up on a computer. */
+.touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .touch-only { display: flex; }
+  .computer-only { display: none !important; }
+}
+
+/* Darkens the video behind the first screen's text, so the lines never cross the words. */
+.hero-shade {
+  background: radial-gradient(ellipse 62% 58% at 50% 50%, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.72) 45%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .hero-shade { background: linear-gradient(transparent 4%, rgb(0 0 0 / 0.82) 22%, rgb(0 0 0 / 0.82) 80%, transparent); }
+}
+
 .liquid-glass {
   background: rgba(255, 255, 255, 0.01);
   background-blend-mode: luminosity;

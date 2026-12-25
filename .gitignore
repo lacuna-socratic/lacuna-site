@@ -5,3 +5,4 @@ dist/
 Thumbs.db
 .wrangler/
 .lacuna/private-words.txt
+.prerender/

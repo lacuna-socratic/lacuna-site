@@ -19,7 +19,7 @@ const LAYERS = [
 const TREE: [string, ReactNode][] = [
   ["Start Here.md", "First page to open in Obsidian."],
   ["Dashboard.md", "What to do next, built by the engine. Don't edit it by hand."],
-  ["Sources/", "Your notes, one folder per subject. For Step, setup asks whether that means body systems or clerkships. Books and flashcards sit in their own folder inside it, and a subject with more than 10 notes is also sorted by kind. The tutor teaches only from these."],
+  ["Sources/", "Your notes, one folder per subject. For Step, setup asks whether that means body systems or clerkships. Books and flashcards sit in their own folder inside it, and a subject with more than 10 notes is also sorted by kind. The tutor teaches from these, and tells you when something isn't in them."],
   ["Inbox/", <>Drop new files here. Lacuna files what it recognizes and asks you about the rest.</>],
   ["Library/", "Your originals (PDF, Word). Left alone, and kept out of git."],
   ["Weak Spots/", "Your misses, one page per topic area and one per subject, linked to your own notes. Built by the engine."],

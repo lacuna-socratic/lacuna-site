@@ -1,7 +1,8 @@
 import type React from "react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { BookOpen, Check, Copy, Download, Menu, X } from "lucide-react";
+import { Check, Copy, Menu, Share, X } from "lucide-react";
+import { NAME, SHORT, SITE } from "@/brand";
 import { cn, EASE_OUT, fadeIn, fadeUp, LINKS, REPO, stagger } from "@/lib/utils";
 
 export function GithubIcon({ className }: { className?: string }) {
@@ -35,8 +36,6 @@ const NAV = [
 
 const SOCIAL = [
   { label: "Lacuna on GitHub", href: REPO, icon: <GithubIcon className="h-4 w-4" /> },
-  { label: "Download ZIP", href: LINKS.zip, icon: <Download className="h-4 w-4" /> },
-  { label: "Read the method", href: LINKS.method, icon: <BookOpen className="h-4 w-4" /> },
 ];
 
 /** Scroll to a section on this page; the fixed nav is offset by scroll-padding-top in index.css. */
@@ -78,9 +77,9 @@ export function Navbar({ current }: { current: string }) {
     >
       <div className="flex items-center justify-between gap-6">
         <div className="flex items-center gap-10">
-          <a href="index.html" className="-my-2 flex min-h-11 items-center gap-2.5" aria-label="Lacuna home">
+          <a href="index.html" className="-my-2 flex min-h-11 items-center gap-2.5" aria-label={`${NAME} home`}>
             <LogoMark />
-            <span className="text-lg font-bold tracking-tight">Lacuna</span>
+            <span className="whitespace-nowrap text-lg font-bold tracking-tight">{NAME}</span>
           </a>
           <ul className="hidden items-center gap-3 text-sm lg:flex">
             {NAV.map((n, i) => (
@@ -113,6 +112,14 @@ export function Navbar({ current }: { current: string }) {
               {s.icon}
             </a>
           ))}
+          {current !== "install" && (
+            <a
+              href="install.html"
+              className="hidden rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.03] active:scale-[0.97] sm:block"
+            >
+              Get {SHORT}
+            </a>
+          )}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -164,7 +171,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border/30 px-6 sm:px-8 py-12 md:px-28">
       <p className="mb-8 max-w-3xl text-xs leading-relaxed text-muted-foreground/80">
-        Lacuna is independent and not affiliated with or endorsed by the NBME, the NBOME, the FSMB, the USMLE, any question
+        {NAME} is independent and not affiliated with or endorsed by the NBME, the NBOME, the FSMB, the USMLE, any question
         bank or review book, Anthropic, OpenAI, Google, Jane Street or Obsidian. All trademarks belong to their owners.
         Study aid, not medical advice; AI tutors make mistakes. Provided as is, without warranty. Never put patient
         information in your vault.
@@ -186,16 +193,30 @@ export function Footer() {
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Looping muted clip, served from this site. Reduced motion shows the first frame only. */
+/** Looping muted clip, served from this site. Reduced motion shows one still frame. */
 export function LoopVideo({ src, phoneSrc, className }: { src: string; phoneSrc?: string; className?: string }) {
-  const still = prefersReducedMotion();
-  /* A phone gets the zoomed-in cut of a clip when there is one, so its text stays readable. */
-  const [small] = useState(() => Boolean(phoneSrc) && window.matchMedia("(max-width: 767px)").matches);
-  const file = small && phoneSrc ? phoneSrc : src;
+  /* Which file to play depends on the visitor's screen and settings, so it's chosen once the page is running. */
+  const [pick, setPick] = useState<{ file: string; still: boolean } | null>(null);
+  useEffect(() => {
+    /* A phone gets the zoomed-in cut of a clip when there is one, so its text stays readable. */
+    const small = Boolean(phoneSrc) && window.matchMedia("(max-width: 767px)").matches;
+    setPick({ file: small && phoneSrc ? phoneSrc : src, still: prefersReducedMotion() });
+  }, [src, phoneSrc]);
+  if (!pick) return <video className={className} muted playsInline aria-hidden="true" />;
   return (
-    <video key={file} className={className} autoPlay={!still} muted loop={!still} playsInline preload={still ? "metadata" : "auto"} aria-hidden="true">
-      <source src={file} type="video/mp4" />
-    </video>
+    <video
+      key={pick.file}
+      src={pick.file}
+      className={className}
+      autoPlay={!pick.still}
+      muted
+      loop={!pick.still}
+      playsInline
+      preload="auto"
+      /* The clips open on an empty window, so the still shows a moment near the end. */
+      onLoadedMetadata={pick.still ? (e) => { e.currentTarget.currentTime = e.currentTarget.duration * 0.85; } : undefined}
+      aria-hidden="true"
+    />
   );
 }
 
@@ -217,6 +238,44 @@ export function OnceVideo({ src, className }: { src: string; className?: string 
     return () => seen.disconnect();
   }, [src]);
   return <video ref={ref} src={src} className={className} muted playsInline preload="auto" aria-hidden="true" />;
+}
+
+/** Shown only on phones and tablets (touch screens), where Lacuna can't be set up: sends the install link to a computer. */
+export function SendToComputer({ className }: { className?: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+  const url = `${SITE}/install`;
+  const send = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `Install ${NAME}`, url });
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return; /* closed the share sheet */
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setState("copied");
+    } catch {
+      setState("manual");
+    }
+  };
+  return (
+    <div className={cn("touch-only w-full max-w-sm flex-col items-center gap-3 text-center", className)}>
+      <button
+        type="button"
+        onClick={send}
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-8 py-3.5 text-sm font-semibold text-background transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
+      >
+        <Share className="h-4 w-4" /> Send it to my computer
+      </button>
+      <p className="text-balance text-sm text-hero-subtitle/80" aria-live="polite">
+        {state === "copied" && "Link copied. Paste it in a message to yourself."}
+        {state === "manual" && <>On your computer, open <span className="text-foreground">{url.replace("https://", "")}</span></>}
+        {state === "idle" && "Setup needs a computer. This sends you the link."}
+      </p>
+    </div>
+  );
 }
 
 /** A long piece of text to paste (the setup sentence), with a copy button under it. */

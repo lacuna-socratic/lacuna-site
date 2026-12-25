@@ -1,17 +1,18 @@
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowRight, FileText, MessageCircleQuestion, Target } from "lucide-react";
+import { ArrowDown, FileText, MessageCircleQuestion, Target } from "lucide-react";
 import {
-  CopyLine, Footer, Label, LogoMark, LoopVideo, Navbar, Section, Serif, fadeIn, fadeUp, scrollToSection, stagger,
+  Footer, Label, LogoMark, LoopVideo, Navbar, Section, SendToComputer, Serif, fadeIn, fadeUp, scrollToSection, stagger,
 } from "@/components/site";
+import { NAME, SHORT } from "@/brand";
 import { Button } from "@/components/ui/button";
-import { LINKS, MARKETPLACE, VIDEOS } from "@/lib/utils";
+import { LINKS, VIDEOS } from "@/lib/utils";
 
 const PARTS = [
   {
     name: "Your notes",
     icon: FileText,
-    text: "Plain Markdown files you own. Drop material in, it becomes searchable, and the tutor teaches only from it.",
+    text: "Plain Markdown files you own. Drop material in and it becomes searchable. The tutor teaches from it and cites the file and line.",
   },
   {
     name: "Your misses",
@@ -36,8 +37,6 @@ const FEATURES = [
   { title: "Inbox", text: "Drop your own notes, lecture handouts, or exports from material you own into Inbox/. Lacuna turns each file into a clean Markdown note, files it by subject, and asks when it isn't sure." },
   { title: "Outline", text: "Turn chapters from a review book you own into decision-first blocks built for clinical stems: the finding, the next best step, and the trap." },
   { title: "Misses", text: "Five specific error reasons, because each one has a different fix. When most misses are reasoning, more reading won't solve it, and Lacuna tells you." },
-  { title: "Retest", text: "Missed topics return cold 3, 10 and 30 days out, and only reach Fixed after cold recall on separate days plus a later practice exam." },
-  { title: "Honest", text: "A lucky guess earns zero credit. Sure-and-wrong answers get their own list, and systems never tested are listed, biggest share of the exam first." },
   { title: "Skills", text: "Eleven skills come with Lacuna. Claude picks the right one when you say the phrase; other AIs get the same steps as plain prompts." },
 ];
 
@@ -53,7 +52,7 @@ const SESSION = [
 const CLIPS = [
   { video: VIDEOS.search, title: "It searches under every name", text: "Ask about DKA and it also searches \"diabetic ketoacidosis\", using the names your own notes spell out." },
   { video: VIDEOS.miss, title: "It teaches from your notes", text: "Every correction cites the file and line it came from, and the miss is saved the moment it's graded." },
-  { video: VIDEOS.gap, title: "It says when your notes don't cover it", text: "No answer from memory. The topic is logged as a gap, and clears once you add a note." },
+  { video: VIDEOS.gap, title: "It says when your notes don't cover it", text: "It tells you first, and marks anything it teaches beyond your notes as general knowledge. The topic is logged as a gap until you add a note." },
   { video: VIDEOS.dashboard, title: "Your Dashboard rebuilds itself", text: "Your biggest gaps first, weighted by how much of the exam each system covers. Open Obsidian, study the top line." },
 ];
 
@@ -61,7 +60,7 @@ const PHRASES = ["just tell me", "harder", "easier", "show progress", "save stat
 
 const BOUNDARIES = [
   { title: "Not a question bank", text: "Ships no questions, explanations, or flashcards. You bring study material you already own." },
-  { title: "Not in the cloud", text: "Plain Markdown and CSV files on your computer. No accounts, no servers, no subscription." },
+  { title: "Not in the cloud", text: "Plain Markdown and CSV files on your computer. No accounts, no servers, no subscription. Your AI app does read the files you open in it." },
   { title: "Not medical advice", text: "Built strictly as a study aid. Always verify numbers and cutoffs against current guidelines." },
   { title: "Not a promise about scores", text: "It maps where your gaps are and retests them cold. Closing them is still your work." },
 ];
@@ -70,38 +69,99 @@ function Hero() {
   return (
     <section className="relative flex min-h-screen min-h-[100dvh] items-center justify-center overflow-hidden px-6 pb-24 pt-28 md:pt-32">
       <LoopVideo {...VIDEOS.hero} className="absolute inset-0 h-full w-full object-cover" />
+      <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-background to-transparent" />
       <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-5xl flex-col items-center text-center">
-        <motion.h1 {...fadeUp(0)} className="text-[2.75rem] font-medium leading-[1.04] tracking-[-1.5px] min-[400px]:text-5xl min-[400px]:tracking-[-2px] md:text-7xl lg:text-8xl">
-          Find the <Serif>gaps</Serif> in what you know. Close&nbsp;them.
+        <motion.h1 {...fadeUp(0)} className="text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-1.5px] min-[400px]:text-5xl min-[400px]:tracking-[-2px] md:text-7xl lg:text-8xl">
+          It isn't fixed until you <Serif>prove</Serif>&nbsp;it.
         </motion.h1>
 
-        <motion.p {...fadeUp(0.08)} className="mt-6 max-w-xl text-base text-hero-subtitle">
-          One folder on your computer. Read your notes in Obsidian, then open it with an AI that quizzes you on your weak
-          spots, teaches only from your notes, and organizes according to your gaps.
+        <motion.p {...fadeUp(0.08)} className="mt-7 max-w-2xl text-balance text-base leading-relaxed text-hero-subtitle md:text-lg">
+          {NAME} is a free AI tutor and study system built from your own notes. It finds what you keep getting wrong,
+          and brings it back until you get it right cold, days apart.
+        </motion.p>
+        <motion.p {...fadeUp(0.11)} className="mt-4 max-w-xl text-sm leading-relaxed text-hero-subtitle/80">
+          For any exam. Ready-made for Step 2&nbsp;CK, COMLEX Level&nbsp;2 and clerkship&nbsp;shelves.
         </motion.p>
 
-        <motion.div {...fadeUp(0.14)} className="liquid-glass mt-10 flex w-full max-w-lg flex-col items-stretch gap-2 rounded-3xl p-2 sm:flex-row sm:items-center sm:rounded-full">
-          <p className="min-w-0 flex-1 px-4 pb-1 pt-2 text-center text-sm text-muted-foreground sm:truncate sm:py-0 sm:text-left">
-            Add it to Claude. Open a folder. Say "set up Lacuna here".
-          </p>
-          <motion.a
-            href="#get"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            className="shrink-0 rounded-full bg-foreground px-8 py-3.5 text-center text-sm font-semibold tracking-wide text-background sm:py-3"
+        <motion.div {...fadeUp(0.14)} className="mt-10 flex w-full flex-col items-center gap-3">
+          <Button asChild size="pill" className="computer-only px-10 py-4 text-base font-semibold">
+            <a href="install.html">Install {SHORT}</a>
+          </Button>
+          <p className="computer-only text-sm text-hero-subtitle/80">Free and open source. About ten minutes, no terminal.</p>
+          <SendToComputer />
+          <a
+            href="#stages"
+            className="mt-2 inline-flex min-h-11 items-center gap-1.5 px-3 text-sm text-hero-subtitle transition-colors hover:text-foreground"
           >
-            GET LACUNA
-          </motion.a>
+            See how it works <ArrowDown className="h-3.5 w-3.5" />
+          </a>
         </motion.div>
+      </div>
+    </section>
+  );
+}
 
-        <motion.a
-          {...fadeIn(0.18)}
-          href="install.html"
-          className="mt-4 inline-flex min-h-11 items-center gap-1.5 px-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Install guide <ArrowRight className="h-3.5 w-3.5" />
-        </motion.a>
+/* The four states a missed topic moves through, as .lacuna/docs/METHOD.md defines them. "part" fills the ring. */
+const STAGES = [
+  { name: "Open", part: 0, rule: "You missed it, and haven't got it right cold since.", day: "Mon", eg: "You start insulin with a potassium of 3.0. Missed." },
+  { name: "Retesting", part: 1 / 3, rule: "One cold right answer.", day: "Tue", eg: "A new case, no warning. You check potassium first." },
+  { name: "Holding", part: 2 / 3, rule: "Two or more cold right answers, on different days.", day: "Fri", eg: "Asked again from another angle. Right again." },
+  { name: "Fixed", part: 1, rule: "Then right again on a later practice exam.", day: "Exam", eg: "It comes up on your next practice exam. You get it." },
+];
+
+function Ring({ part }: { part: number }) {
+  const r = 26;
+  const around = 2 * Math.PI * r;
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="31.5" fill="hsl(var(--background))" />
+      <circle cx="32" cy="32" r={r} stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
+      {part > 0 && (
+        <circle
+          cx="32" cy="32" r={r} stroke="currentColor" strokeWidth="3" strokeLinecap="round"
+          strokeDasharray={`${around * part} ${around}`} transform="rotate(-90 32 32)"
+        />
+      )}
+      {part === 1
+        ? <path d="m23 32.5 6.2 6.2L41.5 26" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        : <circle cx="32" cy="32" r="10" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5" />}
+    </svg>
+  );
+}
+
+function Stages() {
+  return (
+    <section id="stages" className="px-6 pb-8 pt-20 sm:px-8 md:px-28 md:pt-28">
+      <div className="mx-auto max-w-6xl">
+        <motion.h2 {...fadeUp(0)} className="max-w-4xl text-4xl font-medium tracking-[-1.5px] md:text-6xl">
+          Four stages from missed to <Serif>fixed.</Serif>
+        </motion.h2>
+        <motion.p {...fadeUp(0.08)} className="mt-6 max-w-2xl text-lg text-muted-foreground">
+          Getting it right a minute after it was explained doesn't count. Cold means you're asked before any teaching.
+        </motion.p>
+        <ol className="relative mt-14 grid gap-10 md:mt-16 md:grid-cols-4 md:gap-8">
+          {STAGES.map((s, i) => (
+            <motion.li key={s.name} {...fadeIn(stagger(i))} className="relative grid grid-cols-[4rem_minmax(0,1fr)] gap-x-6 md:block">
+              {i < STAGES.length - 1 && (
+                <span aria-hidden="true" className="absolute -bottom-10 left-8 top-16 w-px bg-border md:-right-8 md:bottom-auto md:left-16 md:top-8 md:h-px md:w-auto" />
+              )}
+              <Ring part={s.part} />
+              <div className="md:mt-6">
+                <h3 className="text-2xl font-medium tracking-[-0.5px]">{s.name}</h3>
+                <p className="mt-2 text-base leading-relaxed text-hero-subtitle/90 md:min-h-[4.9rem]">{s.rule}</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  <span className="mr-2 font-medium text-foreground">{s.day}</span>{s.eg}
+                </p>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+        <motion.p {...fadeIn(0)} className="mt-14 max-w-3xl border-t border-border/30 pt-6 text-base leading-relaxed text-muted-foreground">
+          <span className="text-foreground">A guess, a hint or a wrong answer starts the count again.</span>{" "}
+          And if you miss it on a practice exam after getting it right, Lacuna marks it "Didn't transfer" and moves it up
+          your list.
+        </motion.p>
       </div>
     </section>
   );
@@ -121,7 +181,7 @@ function PartIcon({ Icon }: { Icon: typeof FileText }) {
 
 function Parts() {
   return (
-    <section className="px-6 sm:px-8 pb-6 pt-32 md:px-28 md:pb-9 md:pt-40">
+    <section className="px-6 sm:px-8 pb-6 pt-28 md:px-28 md:pb-9 md:pt-36">
       <div className="mx-auto max-w-6xl text-center">
         <motion.h2 {...fadeUp(0)} className="text-5xl font-medium tracking-[-2px] md:text-7xl lg:text-8xl">
           Three parts. One <Serif>loop.</Serif>
@@ -175,11 +235,11 @@ const toWords = (s: string, hi: string[] = []): Word[] =>
   s.split(" ").map((w) => ({ w, hi: hi.includes(w.replace(/[.,]/g, "")) }));
 
 const MISSION_1 = toWords(
-  "Getting it today doesn't mean it stuck. Every miss comes back cold at 3, 10 and 30 days, and counts as fixed only once you get it right on separate days and on a practice exam.",
-  ["isn't", "proof", "it", "stuck"]
+  "A lucky guess earns nothing. A topic you've never been tested on is listed as untested, not as a strength.",
+  ["guess", "nothing", "untested"]
 );
 const MISSION_2 = toWords(
-  "Guesses earn no credit. Silence isn't strength. Lacuna tracks confidence alongside accuracy so luck never hides a gap and untouched organ systems never look mastered."
+  "When you were sure and still got it wrong, that goes on its own list. Those are the ones you'd never think to review."
 );
 
 function Mission() {
@@ -246,13 +306,13 @@ function HowItWorks() {
           ))}
         </div>
         <motion.p {...fadeIn(0)} className="mx-auto mt-16 max-w-6xl text-xs text-muted-foreground/70">
-          Real output from Lacuna's scripts, run on a demo vault with made-up notes.
+          Real output from Lacuna's scripts, shortened, from a demo vault with made-up notes.
         </motion.p>
       </div>
       <div className="px-6 sm:px-8 pb-24 pt-16 md:px-28 md:pb-32">
-        <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-4">
           {FEATURES.map((f, i) => (
-            <motion.div key={f.title} {...fadeUp(stagger(i % 3))}>
+            <motion.div key={f.title} {...fadeUp(stagger(i % 4))}>
               <h3 className="mb-2 text-base font-semibold">{f.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{f.text}</p>
             </motion.div>
@@ -332,20 +392,20 @@ function GetLacuna() {
       <div className="absolute inset-0 z-[1] bg-background/80" />
       <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center text-center">
         <motion.div {...fadeIn(0)} className="mb-8"><LogoMark size="lg" /></motion.div>
-        <motion.h2 {...fadeUp(0)} className="font-serif text-5xl italic md:text-7xl">Get Lacuna</motion.h2>
+        <motion.h2 {...fadeUp(0)} className="font-serif text-5xl italic md:text-7xl">Get {NAME}</motion.h2>
         <motion.p {...fadeUp(0.08)} className="mt-6 text-lg text-muted-foreground">
-          Free to keep forever, and no terminal. In Claude's desktop app, open Customize, then Plugins, then Add, then
-          Add marketplace, and paste this. Then follow the short guide.
+          Free to keep forever, and no terminal. The guide takes you through it in about ten minutes.
         </motion.p>
-        <motion.div {...fadeUp(0.14)} className="mt-10 w-full max-w-lg">
-          <CopyLine text={MARKETPLACE} prompt="" />
-        </motion.div>
-        <motion.div {...fadeUp(0.18)} className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button asChild><a href="install.html">Install guide</a></Button>
-          <Button asChild variant="glass"><a href="install.html#other">Using another AI?</a></Button>
+        <motion.div {...fadeUp(0.14)} className="mt-10 flex w-full flex-col items-center gap-3">
+          <SendToComputer />
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button asChild className="computer-only"><a href="install.html">Install with Claude</a></Button>
+            <Button asChild variant="glass"><a href="install.html#other">Using another AI?</a></Button>
+          </div>
         </motion.div>
         <motion.p {...fadeUp(0.21)} className="mt-8 max-w-md text-sm text-muted-foreground">
-          Always study in the AI chat attached to that folder: it's the only place your answers get saved.
+          Wondering what it can touch on your computer?{" "}
+          <a className="text-foreground underline underline-offset-4" href="install.html#safe">See the list.</a>
         </motion.p>
       </div>
     </section>
@@ -371,6 +431,7 @@ export default function Home() {
       <Navbar current="home" />
       <main>
         <Hero />
+        <Stages />
         <Parts />
         <Mission />
         <HowItWorks />
