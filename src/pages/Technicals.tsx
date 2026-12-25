@@ -23,7 +23,7 @@ const TREE: [string, ReactNode][] = [
   ["Inbox/", <>Drop new files here. Lacuna files what it recognizes and asks you about the rest.</>],
   ["Library/", "Your originals (PDF, Word). Left alone, and kept out of git."],
   ["Weak Spots/", "Your misses, one page per topic area and one per subject, linked to your own notes. Built by the engine."],
-  ["Sessions/", <>Tutoring logs, one file per session, written by <C>log.py</C>.</>],
+  ["Sessions/", <>Tutoring logs, one file per session, written by <C>record.py</C>.</>],
   ["Tutor/", "Your rules, the weekly plan, the coach's log and saved tutor progress."],
   ["Archive/", "Older copies of notes and of anything Lacuna replaced."],
   ["AGENTS.md", "The rules an AI follows here. With the plugin, a short version."],
@@ -42,14 +42,16 @@ const COPIED: [string, ReactNode][] = [
 const ENGINE: [string, ReactNode][] = [
   ["lacuna.py", <>Builds the Dashboard, <C>Weak Spots/</C> (with a misses note per subject, grouped by block) and <C>System/brief.md</C> from your misses and session logs. <C>setup</C> runs first-run setup; <C>check</C> only validates.</>],
   ["find.py", <>Searches your notes under every name for a topic (<C>MI</C> also finds <C>myocardial infarction</C>) and prints matches as <C>file:line</C>, or <C>NOT IN YOUR NOTES</C>. Your own outlines come first, then forms and misses, then raw books, but every note is searched. This is how the tutor cites.</>],
-  ["log.py", "Appends result lines to today's session log, refuses lines it can't read, then updates the Dashboard."],
-  ["ingest.py", <>Turns files in <C>Inbox/</C> into notes and files them by subject. Markdown, text, CSV, HTML and Word work out of the box. PDFs also need <C>pdftotext</C> or <C>pypdf</C>, and keep their page numbers. A scanned PDF has no text to convert, so your AI has to transcribe it.</>],
+  ["record.py", "Saves every graded answer, practice exam and correction. It checks each entry first, compares a new topic with the closest ones you have, then updates the Dashboard."],
+  ["log.py", <>Adds result lines pasted as text, for an AI that can't run <C>record.py</C>.</>],
+  ["ingest.py", <>Turns files in <C>Inbox/</C> into notes and files them by subject. Markdown, text, CSV, web pages, Word, PowerPoint, Excel, OpenDocument, RTF and EPUB work out of the box. PDFs also need <C>pdftotext</C> or <C>pypdf</C>, and keep their page numbers. A scanned PDF has no text to convert, so your AI has to transcribe it.</>],
   ["clean.py", <>Lists the pages of a converted PDF with nothing to study (cover, copyright, blank, index) and its running headers, and leaves them out only after you say OK. The original PDF is never changed.</>],
   ["organize.py", "Files notes that are in the wrong place. It shows the plan first, never deletes, renames or edits a note, logs every move, and can undo it."],
   ["tidy.py", "Finds copies, leftovers and one topic logged under two codes, and writes a housekeeping report."],
   ["guard.py", "Plugin only. Reminds Claude to save your answers before it stops."],
   ["migrate.py", "Plugin only. Moves an older vault onto the plugin, removing only Lacuna's own unchanged files."],
   ["update.py", "Not used with the plugin. Downloads the latest release from GitHub when you say \"update Lacuna\", and replaces only Lacuna's own files."],
+  ["newer.py", "About once a week, asks GitHub for the latest version's number, so your AI can tell you when there's an update. It sends nothing about you."],
   ["vault.py", "Works out which folder is your vault, for the other scripts."],
 ];
 
@@ -101,10 +103,13 @@ const SKILLS: { group: string; items: [string, string, string][] }[] = [
 ];
 
 const SESSION_LINES = `- CORRECT | siadh-workup | cold, right reason | sure
-- GUESSED | hcm-preload | between two
-- HINT | ectopic-unstable | needed a prompt
+  Q: Low sodium, concentrated urine: first step?
+  Said: check thyroid and cortisol first
 - WRONG | hcm-preload | gave a nitrate | sure
 - NEW | subject | system | new-code | picked → answer | rule | error type
+- SEEN | subject | system | new-code | CORRECT | rule
+- FOLLOW-UP | hcm-preload | CORRECT
+- FIX | 12 | GUESSED | siadh-workup
 - GAP | topic the notes didn't cover`;
 
 const CHECK = `touch .lacuna/dev-mode
@@ -213,7 +218,9 @@ export default function Technicals() {
             <motion.div {...fadeUp(0)}>
               <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
                 Session results are one line per graded answer in <C>Sessions/</C>. The last field, <C>sure</C> or{" "}
-                <C>unsure</C>, is optional.
+                <C>unsure</C>, is optional. Under it, the question in short and what you answered. A first answer on a
+                topic you've never missed is a <C>SEEN</C> line. A follow-up is kept but doesn't change your score, and a{" "}
+                <C>FIX</C> line corrects the line with that number.
               </p>
               <Code>{SESSION_LINES}</Code>
             </motion.div>
@@ -344,7 +351,9 @@ export default function Technicals() {
               <Heading label="Privacy">Your notes <Serif>stay yours.</Serif></Heading>
               <motion.p {...fadeUp(0)} className="text-sm leading-relaxed text-muted-foreground">
                 Lacuna has no accounts, no server and no tracking inside the vault. Its scripts never send your notes or
-                answers anywhere. The only download is Lacuna itself, from GitHub, when you set it up or update it.
+                answers anywhere. It contacts only GitHub: to download Lacuna when you set it up or update it, and about once a
+                week to ask for the latest version's number. That request holds nothing about you or your notes, though
+                GitHub sees your internet address, as any web page does. Say "stop checking for updates" to turn it off.
               </motion.p>
               <motion.p {...fadeUp(0)} className="mt-6 text-sm leading-relaxed text-muted-foreground">
                 The AI app you connect reads the files you let it read, under that app's own privacy terms. Lacuna
