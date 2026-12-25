@@ -234,8 +234,8 @@ export default function Technicals() {
             A topic's score is the square root of its evidence (recent misses count more, halving every 180 days), times
             a status factor (Didn't transfer 1.5, Open 1, Retesting 0.6, Holding 0.3, Fixed 0.05), times 1.25 if you
             missed it on more than one source, times the system's share of the exam relative to the average system. A
-            guess, a hint or a wrong answer resets the streak, and only one correct answer a day counts, in tutoring or on a
-            practice exam.
+            miss, a wrong answer, a hint or a guess resets the streak, and a right answer later that same day earns no
+            credit. Otherwise one correct answer a day counts, in tutoring or on a practice exam.
           </motion.p>
         </Section>
 
