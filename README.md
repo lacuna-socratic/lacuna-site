@@ -10,6 +10,8 @@ npm run dev      # local preview
 npm run build    # static site in dist/
 ```
 
+The public name, web address and tagline are in `src/brand.ts`: change them there and rebuild. The build also writes each page's text into its HTML (`scripts/prerender.mjs`), so search engines and AI assistants can read it without JavaScript.
+
 CI builds it on every push. Cloudflare Pages builds and hosts it at https://lacunamethod.net: production branch `main`, root directory `/` (the repo root), build command `npm ci && npm run build`, output directory `dist`, environment variable `NODE_VERSION` = `22`.
 
 ## Private stats page
@@ -22,7 +24,7 @@ Lacuna's own clips live in `public/videos/` and are copied to `dist/videos/` on 
 
 - `hero.mp4`: hero background (H.264, 1080p, about 3 Mbps, no audio; keep it under 5 MB)
 - `graph-square.mp4`: the square clip above the scroll-revealed text, a note graph growing (made-up notes)
-- `search.mp4`, `miss.mp4`, `gap.mp4`, `dashboard.mp4`: the How it works clips, real script output on a demo vault with made-up notes. Each has a zoomed-in `-phone.mp4` cut that screens under 768px get instead.
+- `search.mp4`, `miss.v2.mp4`, `gap.v2.mp4`, `dashboard.mp4`: the How it works clips, real script output on a demo vault with made-up notes. Give a changed clip a new name (`.v3`), since browsers keep the old one for a week. Each has a zoomed-in `-phone` cut that screens under 768px get instead.
 - `graph-wide.mp4`: the Get Lacuna background
 
 The method and copy come from `.lacuna/docs/METHOD.md` in the Lacuna repo and the vault's own docs. The marketplace name and the one line for other AIs are in `src/lib/utils.ts`.

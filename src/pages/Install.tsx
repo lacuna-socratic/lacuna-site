@@ -1,8 +1,9 @@
 import { type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { CopyBox, CopyLine, Footer, Label, Navbar, PageHeader, Section, Serif, fadeIn, fadeUp, stagger } from "@/components/site";
+import { CopyBox, CopyLine, Footer, Label, Navbar, PageHeader, Section, SendToComputer, Serif, fadeIn, fadeUp, stagger } from "@/components/site";
+import { NAME } from "@/brand";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { LINKS, MARKETPLACE, ONE_LINE, UPDATE_SENTENCE } from "@/lib/utils";
+import { LINKS, MARKETPLACE, ONE_LINE, REPO, UPDATE_SENTENCE } from "@/lib/utils";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
@@ -62,6 +63,15 @@ const OTHERS: { name: string; lede: string; steps: ReactNode[] }[] = [
   },
 ];
 
+/* Checked against v0.7.0's own code: hooks/hooks.json, System/guard.py, System/newer.py and .claude-plugin/plugin.json. */
+const SAFE: { when: string; what: ReactNode }[] = [
+  { when: "Your files", what: <>Lacuna's scripts read and write in one place: the vault folder you choose. They refuse to run in a folder you didn't set up for Lacuna.</> },
+  { when: "The internet", what: <>They contact only GitHub, to download Lacuna and, about once a week, to ask for the newest version's number. Nothing about you or your notes is sent. There's no account and no tracking.</> },
+  { when: "Your chats", what: <>While you're being tutored, one script counts your answers in that Claude session, so none go unsaved. It runs on your computer, and keeps and sends nothing.</> },
+  { when: "Your AI app", what: <>This part isn't Lacuna's. Claude, ChatGPT or Gemini reads the files you open in it and sends what it reads to the company that makes it. Never put patient information in your vault.</> },
+  { when: "Taking it off", what: <>Remove the plugin whenever you like. Your folder and everything in it stays.</> },
+];
+
 const DAILY = [
   { when: "Every day", what: <>Open your vault folder in your AI (in Claude, the Code tab) and say "teach me". The Dashboard in Obsidian shows what's next.</> },
   { when: "New notes", what: <>Attach them in that chat, or drop them in <C>Inbox/</C> and say "sync". Already have a pile of notes in the folder? Say "organize my vault": you see every move first, and can undo it.</> },
@@ -77,7 +87,7 @@ const HELP = [
   { q: "My AI says Python isn't installed", a: <>It will tell you what to click. On a Mac that's usually a box asking to install "command line developer tools": click Install and wait. On Windows, install Python from <A href={LINKS.python}>python.org</A>, tick Add python.exe to PATH, then reopen your AI app.</> },
   { q: "My AI can't see the folder", a: <>Folders only open in the desktop apps, not on the website or phone. In Claude, use the Code tab and check the folder's name is showing.</> },
   { q: "What has the plugin been tested on?", a: <>The Claude desktop app's Code tab, on a Mac with a Pro plan. The Code tab needs a paid Claude plan. We haven't tested the plugin on Windows or in the Cowork tab yet, so if it gives you trouble there, use the <A href="#other">one line</A> instead.</> },
-  { q: "Is it safe to install?", a: <>The plugin runs small Python scripts on your computer, so only install it from <C>{MARKETPLACE}</C>. The code is public, and the <A href="technicals.html#plugin">Technicals page</A> lists what runs and when.</> },
+  { q: "Is it safe to install?", a: <>Only install it from <C>{MARKETPLACE}</C>. <A href="#safe">What it can touch</A> is listed above, and the <A href="technicals.html#plugin">Technicals page</A> shows each script and when it runs.</> },
   { q: "Can I move or rename my vault later?", a: <>Yes. Nothing in Lacuna stores where the folder is. Close Obsidian and your AI, move the folder, then open it from the new place in both.</> },
   { q: "How do I change my exam date or settings?", a: <>Tell your AI, in your vault: "change my exam date to …".</> },
   { q: "Using Claude Code in a terminal?", a: <>The commands are on the <A href="technicals.html#plugin">Technicals page</A>.</> },
@@ -142,10 +152,11 @@ export default function Install() {
     <div className="min-h-screen bg-background">
       <Navbar current="install" />
       <main>
-        <PageHeader label="Setup guide · No terminal" title={<>Install <Serif>Lacuna</Serif></>}>
+        <PageHeader label="Setup guide · No terminal" title={<>Install <Serif>{NAME}</Serif></>}>
           Free, and about ten minutes, once. Add Lacuna to Claude, open a folder, and it sets itself up with you.{" "}
           <A href="#other">Using another AI?</A> <A href="#move">Already have Lacuna?</A>
         </PageHeader>
+        <SendToComputer className="mx-auto -mt-6 px-6 pb-16" />
 
         <Split
           id="setup"
@@ -161,6 +172,16 @@ export default function Install() {
               or save your answers.
             </p>
           </div>
+        </Split>
+
+        <Split
+          id="safe"
+          label="Before you install"
+          title={<>What it can <Serif>touch.</Serif></>}
+          lede={<>The code is public. You can <A href={REPO}>read all of it</A> first.</>}
+          glow="left"
+        >
+          <Rows rows={SAFE} />
         </Split>
 
         <Split
@@ -190,6 +211,10 @@ export default function Install() {
             already there.
           </p>
           <CopyBox text={ONE_LINE} label="Copy" className="mt-6" />
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Rather do it by hand? <A href={LINKS.zip}>Download the ZIP</A>, unzip it into your folder, open that folder in
+            your AI and say "set me up".
+          </p>
           <div id="connect" className="mt-12 grid gap-10 sm:grid-cols-2">
             {OTHERS.map((ai, i) => (
               <motion.div key={ai.name} {...fadeUp(stagger(i))}>

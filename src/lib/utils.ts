@@ -70,7 +70,7 @@ export const VIDEOS = {
   graph: { src: "videos/graph-square.mp4" },
   graphWide: { src: "videos/graph-wide.mp4" },
   search: { src: "videos/search.mp4", phoneSrc: "videos/search-phone.mp4" },
-  miss: { src: "videos/miss.mp4", phoneSrc: "videos/miss-phone.mp4" },
-  gap: { src: "videos/gap.mp4", phoneSrc: "videos/gap-phone.mp4" },
+  miss: { src: "videos/miss.v2.mp4", phoneSrc: "videos/miss-phone.v2.mp4" },
+  gap: { src: "videos/gap.v2.mp4", phoneSrc: "videos/gap-phone.v2.mp4" },
   dashboard: { src: "videos/dashboard.mp4", phoneSrc: "videos/dashboard-phone.mp4" },
 };
