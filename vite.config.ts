@@ -1,13 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
-import { NAME, SITE, TAGLINE } from "./src/brand";
+import { NAME, SITE, TAGLINE, WHAT } from "./src/brand";
 
-/* Fills %NAME%, %SITE% and %TAGLINE% in the three HTML files from src/brand.ts. */
+/* Fills %NAME%, %WHAT%, %SITE% and %TAGLINE% in the three HTML files from src/brand.ts. */
 const brand = {
   name: "brand",
   transformIndexHtml: (html: string) =>
-    html.replaceAll("%NAME%", NAME).replaceAll("%SITE%", SITE).replaceAll("%TAGLINE%", TAGLINE),
+    html.replaceAll("%NAME%", NAME).replaceAll("%WHAT%", WHAT).replaceAll("%SITE%", SITE).replaceAll("%TAGLINE%", TAGLINE),
 };
 
 export default defineConfig(({ isSsrBuild }) => ({

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { CopyLine, Footer, Label, Navbar, PageHeader, Section, Serif, fadeIn, fadeUp, stagger } from "@/components/site";
+import { NAME } from "@/brand";
 import { LINKS, PLUGIN, REPO } from "@/lib/utils";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -155,7 +156,7 @@ export default function Technicals() {
       <Navbar current="technicals" />
       <main>
         <PageHeader label="Technicals" title={<>Under the <Serif>hood</Serif></>}>
-          You don't need this page to use Lacuna. It's for the curious, and for anyone who wants to check the work or
+          You don't need this page to use {NAME}. It's for the curious, and for anyone who wants to check the work or
           help build it.
         </PageHeader>
 
