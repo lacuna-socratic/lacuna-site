@@ -152,7 +152,7 @@ export default function Install() {
     <div className="min-h-screen bg-background">
       <Navbar current="install" />
       <main>
-        <PageHeader label="Setup guide · No terminal" title={<>Install <Serif>{NAME}</Serif></>}>
+        <PageHeader label="Setup guide · No terminal" title={<>Install <span className="whitespace-nowrap"><Serif>{NAME}</Serif></span></>}>
           Free, and about ten minutes, once. Add Lacuna to Claude, open a folder, and it sets itself up with you.{" "}
           <A href="#other">Using another AI?</A> <A href="#move">Already have Lacuna?</A>
         </PageHeader>
