@@ -20,25 +20,18 @@ type Step = { title: string; body: ReactNode; copy?: string; note?: ReactNode };
 const CLAUDE: Step[] = [
   {
     title: "Add Lacuna to Claude.",
-    body: <>In Claude's desktop app, open <B>Customize</B>, then <B>Plugins</B>. Choose <B>Add</B>, then <B>Add marketplace</B>, and paste this:</>,
+    body: <>In Claude's desktop app, open <B>Customize</B> → <B>Plugins</B> → <B>Add</B> → <B>Add marketplace</B>, paste this, then press <B>Install</B> on Lacuna:</>,
     copy: MARKETPLACE,
+    note: <>Pick the one called just Lacuna. "Lacuna Research" is an unrelated plugin by someone else.</>,
   },
   {
-    title: "Press Install on Lacuna.",
-    body: <>Pick the one called just <B>Lacuna</B>. "Lacuna Research" is an unrelated plugin by someone else.</>,
-  },
-  {
-    title: "Make a folder for your vault.",
-    body: <>Put it in Documents and name it anything, like <C>Study Vault</C>. Everything you add stays in this folder.</>,
+    title: "Open a new folder.",
+    body: <>Make one in Documents, with any name. Then go to Claude's <B>Code</B> tab, choose that folder and start a new session.</>,
     note: <>Mac: in Finder, File → New Folder. Windows: in File Explorer, New → Folder. Avoid Downloads and the Desktop.</>,
   },
   {
-    title: "Open that folder in the Code tab.",
-    body: <>In Claude, go to <B>Code</B>, choose your folder and start a new session.</>,
-  },
-  {
     title: "Say \"set up Lacuna here\".",
-    body: <>Claude asks about your exam, one question at a time, and builds your Dashboard. It also checks for the two free apps Lacuna uses, Python and Obsidian, and tells you what to click if one is missing.</>,
+    body: <>Claude asks about your exam, one question at a time, and does the rest with you. If you're missing one of the two free apps Lacuna uses, Python and Obsidian, it tells you what to click.</>,
   },
 ];
 
@@ -49,7 +42,7 @@ const OTHERS: { name: string; lede: string; steps: ReactNode[] }[] = [
     steps: [
       <>Create a project, open its menu, choose Edit project, then Add folder, and pick your vault folder.</>,
       <>Start a chat in that project and send the line above. If it can't download, get the <A href={LINKS.zip}>ZIP</A> yourself, unzip it into your folder and say "set me up".</>,
-      <>Study in that project every time.</>,
+      <>Setup gives you the text of <C>Tutor/Skills/project-instructions.md</C> to paste into the project's instructions. Then study in that project every time.</>,
     ],
   },
   {
@@ -57,7 +50,7 @@ const OTHERS: { name: string; lede: string; steps: ReactNode[] }[] = [
     lede: "The desktop app on a Mac, or on Windows 11 (24H2 or later). Google requires a personal account and age 18+, and doesn't offer this in the EEA, UK, Switzerland or Nigeria.",
     steps: [
       <>Below the text box, click <B>Task</B>. Then add your vault folder. On a Mac: under Connected folders, click Add Mac folder. On Windows: click Folder, then Add new folder.</>,
-      <>Send the line above in that task. We haven't tested whether Gemini can run Lacuna's scripts, so if it says it can't, use Claude or ChatGPT instead.</>,
+      <>Send the line above in that task. We haven't tested whether Gemini can run Lacuna's scripts, so if it says it can't, use Claude or ChatGPT instead. You can also paste a prompt from the ZIP's <C>Tutor/Skills/</C> folder and add your <C>System/brief.md</C> each session.</>,
       <>Start each study session as a task with that folder attached.</>,
     ],
   },
@@ -161,7 +154,7 @@ export default function Install() {
         <Split
           id="setup"
           label="With Claude · Recommended"
-          title={<>Five steps. <Serif>No terminal.</Serif></>}
+          title={<>Three steps. <Serif>No terminal.</Serif></>}
           lede={<>You need Claude's desktop app and a paid Claude plan.</>}
         >
           <Steps steps={CLAUDE} />
@@ -191,7 +184,7 @@ export default function Install() {
           glow="right"
         >
           <p className="text-base leading-relaxed text-hero-subtitle">
-            Do steps 1 and 2 above, open your existing vault in the Code tab, start a new session and say{" "}
+            Do step 1 above, open your existing vault in the Code tab, start a new session and say{" "}
             <B>"move my vault to the plugin"</B>.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

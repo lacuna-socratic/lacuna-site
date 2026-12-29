@@ -167,6 +167,57 @@ function Stages() {
   );
 }
 
+/* Written for this site from Lacuna's own sample note (.lacuna/samples, Ectopic Pregnancy). The GitHub README has the same question.
+   Each choice is a native <details>, so it works without JavaScript; the shared name keeps one open at a time.
+   A wrong choice gets a narrower question and not the answer, as the tutor does it. */
+const CHOICES = [
+  { text: "Give methotrexate", right: false, reply: "Not yet. How sure are you that this isn't a normal pregnancy that's too early to see?" },
+  { text: "Repeat the β-hCG in 48 hours", right: true, reply: "At 900 it's too early to count on seeing a normal pregnancy (the usual cutoff is somewhere from 1,500 to 3,500, depending on the hospital). This could be a normal early pregnancy, a miscarriage or an ectopic. She's stable, so there's time for a second level to help tell them apart. The trap is methotrexate: given now, it could end a normal pregnancy." },
+  { text: "Take her for laparoscopy", right: false, reply: "Not yet. Look at her vitals and her abdomen again. What here says she can't wait?" },
+  { text: "Reassure her and see her in four weeks", right: false, reply: "Not quite. Which dangerous diagnosis is still possible, and could it wait four weeks?" },
+  { text: "Perform dilation and curettage", right: false, reply: "Not yet. What would you need to rule out before emptying the uterus?" },
+];
+
+function TryOne() {
+  return (
+    <Section id="try" glow="right">
+      <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+        <div>
+          <motion.div {...fadeIn(0)}><Label>Try a question</Label></motion.div>
+          <motion.h2 {...fadeUp(0)} className="text-4xl font-medium tracking-[-1.5px] md:text-6xl">
+            What's the next <Serif>best step?</Serif>
+          </motion.h2>
+          <motion.p {...fadeUp(0.08)} className="mt-8 text-base leading-relaxed text-hero-subtitle">
+            A 27-year-old has light vaginal bleeding and mild cramping six weeks after her last period. Her blood pressure
+            is 118/74, her pulse is 78 and her abdomen is soft. A pregnancy test is positive. Transvaginal ultrasound shows
+            nothing in the uterus and nothing beside it. Her β-hCG is 900 mIU/mL.
+          </motion.p>
+        </div>
+        <motion.div {...fadeUp(0.08)}>
+          <p className="mb-4 text-sm text-muted-foreground">Pick one, and decide whether you're sure or guessing.</p>
+          <div className="border-t border-border/30">
+            {CHOICES.map((c, i) => (
+              <details key={c.text} name="try" className="group border-b border-border/30">
+                <summary className="flex min-h-11 cursor-pointer list-none items-baseline gap-4 py-4 text-base transition-colors hover:text-hero-subtitle group-open:font-semibold [&::-webkit-details-marker]:hidden">
+                  <span className="w-5 shrink-0 font-serif text-xl italic text-muted-foreground">{"ABCDE"[i]}</span>
+                  {c.text}
+                </summary>
+                <p className="pb-5 pl-9 text-sm leading-relaxed text-muted-foreground">
+                  {c.right && <span className="font-medium text-foreground">Correct. </span>}
+                  {c.reply}
+                </p>
+              </details>
+            ))}
+          </div>
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+            In Lacuna, a miss is saved with the reason and comes back cold on another day. A right guess earns no credit.
+          </p>
+        </motion.div>
+      </div>
+    </Section>
+  );
+}
+
 function PartIcon({ Icon }: { Icon: typeof FileText }) {
   return (
     <div className="liquid-glass mx-auto mb-8 grid h-[200px] w-[200px] place-items-center rounded-full">
@@ -432,6 +483,7 @@ export default function Home() {
       <main>
         <Hero />
         <Stages />
+        <TryOne />
         <Parts />
         <Mission />
         <HowItWorks />
