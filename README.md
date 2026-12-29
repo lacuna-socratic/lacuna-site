@@ -27,4 +27,6 @@ Lacuna's own clips live in `public/videos/` and are copied to `dist/videos/` on 
 - `search.mp4`, `miss.v2.mp4`, `gap.v2.mp4`, `dashboard.mp4`: the How it works clips, real script output on a demo vault with made-up notes. Give a changed clip a new name (`.v3`), since browsers keep the old one for a week. Each has a zoomed-in `-phone` cut that screens under 768px get instead.
 - `graph-wide.mp4`: the Get Lacuna background
 
+`public/demo.gif` is the animated demo the GitHub README shows (same made-up notes). No page here uses it, so check the README before renaming or removing it.
+
 The method and copy come from `.lacuna/docs/METHOD.md` in the Lacuna repo and the vault's own docs. The marketplace name and the one line for other AIs are in `src/lib/utils.ts`.
