@@ -168,32 +168,6 @@ export default function Install() {
         </Split>
 
         <Split
-          id="safe"
-          label="Before you install"
-          title={<>What it can <Serif>touch.</Serif></>}
-          lede={<>The code is public. You can <A href={REPO}>read all of it</A> first.</>}
-          glow="left"
-        >
-          <Rows rows={SAFE} />
-        </Split>
-
-        <Split
-          id="move"
-          label="Already have Lacuna?"
-          title={<>Keep <Serif>everything.</Serif></>}
-          glow="right"
-        >
-          <p className="text-base leading-relaxed text-hero-subtitle">
-            Do step 1 above, open your existing vault in the Code tab, start a new session and say{" "}
-            <B>"move my vault to the plugin"</B>.
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Claude shows what it would remove, only Lacuna's own files, and asks first. Your notes, misses, scores and
-            settings stay. You can also leave your vault as it is: it keeps working without the plugin.
-          </p>
-        </Split>
-
-        <Split
           id="other"
           label="ChatGPT, Gemini or another AI"
           title={<>Paste <Serif>one line.</Serif></>}
@@ -224,6 +198,32 @@ export default function Install() {
               </motion.div>
             ))}
           </div>
+        </Split>
+
+        <Split
+          id="safe"
+          label="Before you install"
+          title={<>What it can <Serif>touch.</Serif></>}
+          lede={<>The code is public. You can <A href={REPO}>read all of it</A> first.</>}
+          glow="left"
+        >
+          <Rows rows={SAFE} />
+        </Split>
+
+        <Split
+          id="move"
+          label="Already have Lacuna?"
+          title={<>Keep <Serif>everything.</Serif></>}
+          glow="right"
+        >
+          <p className="text-base leading-relaxed text-hero-subtitle">
+            Do step 1 above, open your existing vault in the Code tab, start a new session and say{" "}
+            <B>"move my vault to the plugin"</B>.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Claude shows what it would remove, only Lacuna's own files, and asks first. Your notes, misses, scores and
+            settings stay. You can also leave your vault as it is: it keeps working without the plugin.
+          </p>
         </Split>
 
         <Split id="daily" label="Use it every day" title={<>Study the <Serif>top line.</Serif></>} glow="left">
