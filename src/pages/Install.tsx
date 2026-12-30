@@ -75,12 +75,12 @@ const DAILY = [
 ];
 
 const HELP = [
-  { q: "I don't see Lacuna after adding it", a: <>Check that you pasted <C>{MARKETPLACE}</C> exactly, then look for Lacuna under Customize → Plugins and press Install. Adding the marketplace only lists it.</> },
+  { q: "I don't see Lacuna after adding it", a: <>Check that you pasted <span className="break-all"><C>{MARKETPLACE}</C></span> exactly, then look for Lacuna under Customize → Plugins and press Install. Adding the marketplace only lists it.</> },
   { q: "Claude doesn't know what Lacuna is", a: <>Start a new session. One that was open before you installed Lacuna may not have it.</> },
   { q: "My AI says Python isn't installed", a: <>It will tell you what to click. On a Mac that's usually a box asking to install "command line developer tools": click Install and wait. On Windows, install Python from <A href={LINKS.python}>python.org</A>, tick Add python.exe to PATH, then reopen your AI app.</> },
   { q: "My AI can't see the folder", a: <>Folders only open in the desktop apps, not on the website or phone. In Claude, use the Code tab and check the folder's name is showing.</> },
   { q: "What has the plugin been tested on?", a: <>The Claude desktop app's Code tab, on a Mac with a Pro plan. The Code tab needs a paid Claude plan. We haven't tested the plugin on Windows or in the Cowork tab yet, so if it gives you trouble there, use the <A href="#other">one line</A> instead.</> },
-  { q: "Is it safe to install?", a: <>Only install it from <C>{MARKETPLACE}</C>. <A href="#safe">What it can touch</A> is listed above, and the <A href="technicals.html#plugin">Technicals page</A> shows each script and when it runs.</> },
+  { q: "Is it safe to install?", a: <>Only install it from <span className="break-all"><C>{MARKETPLACE}</C></span>. <A href="#safe">What it can touch</A> is listed above, and the <A href="technicals.html#plugin">Technicals page</A> shows each script and when it runs.</> },
   { q: "Can I move or rename my vault later?", a: <>Yes. Nothing in Lacuna stores where the folder is. Close Obsidian and your AI, move the folder, then open it from the new place in both.</> },
   { q: "How do I change my exam date or settings?", a: <>Tell your AI, in your vault: "change my exam date to …".</> },
   { q: "Using Claude Code in a terminal?", a: <>The commands are on the <A href="technicals.html#plugin">Technicals page</A>.</> },

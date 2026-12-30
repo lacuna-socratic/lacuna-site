@@ -35,7 +35,7 @@ export const REPO = "https://github.com/lacuna-socratic/lacuna";
 export const ZIP = `${REPO}/releases/latest/download/lacuna.zip`;
 
 /** What a student types under Customize > Plugins > Add > Add marketplace in the Claude app. */
-export const MARKETPLACE = "lacuna-socratic/lacuna";
+export const MARKETPLACE = REPO;
 
 /* For a vault from before v0.3.1, which has no updater yet. Runs the new release's own updater on this folder. */
 export const UPDATE_SENTENCE = `Update Lacuna in this folder. Download ${ZIP} into a new temporary folder outside this one, unzip it there, and run its updater on this folder: python3 "<temporary folder>/lacuna/System/update.py" --vault "<this folder>". It only replaces Lacuna's own files and never touches my notes, misses or settings. Show me what it printed, then delete the temporary folder.`;
